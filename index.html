@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Our Records</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23111'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23E8761E'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23111'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3ebdd; --bg2:#e9ddc8; --card:#fffaf1; --ink:#2a1f16; --muted:#76624c; --line:#d9c8ad;
+  --accent:#c2581d; --shadow:0 3px 14px rgba(60,35,10,.13); --radius:18px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#15110d; --bg2:#201913; --card:#261e17; --ink:#f4e8d6; --muted:#b49e83; --line:#3b2f25;
+  --accent:#ef8a45; --shadow:0 3px 18px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);margin:.2em 0 .45em;line-height:1.15}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+/* top bar */
+header.top{position:sticky;top:0;z-index:40;background:var(--bg2);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:1.35rem;font-weight:700;white-space:nowrap}
+.disc{width:36px;height:36px;border-radius:50%;flex:none;background:radial-gradient(circle,#E8761E 0 24%,#111 25% 100%);box-shadow:inset 0 0 0 3px #222,inset 0 0 0 7px #111,inset 0 0 0 8px #333}
+nav.tabs{display:flex;gap:4px;margin-left:14px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 15px;border-radius:14px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap}
+nav.tabs a.on{color:var(--ink);background:var(--card);box-shadow:var(--shadow)}
+.iconbtn{min-width:48px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.15rem;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;text-decoration:none;white-space:nowrap}
+@media (max-width:820px){ nav.tabs a span.l{display:none} .logo .tx{display:none} }
+main{padding:18px 0 60px}
+/* buttons, chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border-radius:16px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:1.02rem;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.big{min-height:64px;font-size:1.15rem;padding:0 28px;border-radius:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;user-select:none;text-decoration:none;font-size:.98rem}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.sec{border-color:var(--c)}
+.chip.sec.on{background:var(--c);color:#fff;border-color:var(--c)}
+.chip .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--bg2);color:var(--muted)}
+.muted{color:var(--muted)}
+/* browse */
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.hero h1{font-size:1.9rem;margin:0}
+.filters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:6px 0 16px}
+.filters .row{flex-wrap:nowrap}.filters .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}
+.filters .chip{min-height:48px;white-space:nowrap}
+.searchbox{width:100%;min-height:54px;padding:0 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:1.05rem}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lbl{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px}
+.tile{position:relative;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .band{height:8px;background:var(--c)}
+.tile .meta{padding:10px 12px 12px}
+.tile .t{font-family:var(--serif);font-weight:700;font-size:1.02rem;line-height:1.18}
+.tile .a{color:var(--muted);font-size:.88rem;margin-top:2px}
+.tile .where{position:absolute;top:16px;right:8px;background:var(--c);color:#fff;font-weight:800;font-size:.8rem;border-radius:10px;padding:4px 9px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.cover{aspect-ratio:1/1;width:100%;display:block;object-fit:cover;background:var(--bg2)}
+.ph{aspect-ratio:1/1;width:100%;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12% 10%;
+  background:radial-gradient(circle at 78% 26%,rgba(0,0,0,.85) 0 21%,rgba(255,255,255,.08) 21.5% 22%,rgba(0,0,0,.85) 22.5% 33%,transparent 33.5%),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+.ph::after{content:"";position:absolute;left:calc(78% - 5%);top:calc(26% - 5%);width:10%;height:10%;border-radius:50%;background:var(--c)}
+.ph .pt{font-family:var(--serif);font-weight:700;font-size:clamp(.9rem,2.1vw,1.35rem);line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ph .pa{font-size:.8rem;opacity:.9;margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.big .ph .pt{font-size:2.1rem}.big .ph .pa{font-size:1rem}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+/* album */
+.album{display:grid;grid-template-columns:400px minmax(0,1fr);gap:30px;align-items:start}
+.album .side{position:sticky;top:90px}
+.album .art{border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+@media (max-width:900px){.album{grid-template-columns:1fr}.album .side{position:static}}
+.loctag{margin-top:16px;border-radius:var(--radius);background:var(--c);color:#fff;padding:16px 18px;box-shadow:var(--shadow)}
+.loctag .k{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.loctag .v{font-family:var(--serif);font-size:1.32rem;font-weight:700;line-height:1.25;margin-top:4px}
+.loctag .v b{background:rgba(255,255,255,.22);padding:0 8px;border-radius:8px}
+.loctag .s{margin-top:6px;font-size:.92rem;opacity:.92}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 140px}
+.title h1{font-size:2.5rem;margin-bottom:.1em}
+.title .by{font-size:1.25rem;color:var(--muted);font-family:var(--serif)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px;margin-top:16px}
+.card h3{font-size:1.2rem;margin-top:0;color:var(--accent)}
+.card p{line-height:1.62;margin:.3em 0;font-size:1.04rem}
+.timeline{display:flex;gap:0;overflow-x:auto;padding:8px 2px 4px}
+.tl{flex:1 1 0;min-width:86px;position:relative;padding:22px 3px 0;text-align:center;font-size:.8rem;line-height:1.25}
+.tl::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
+.tl::after{content:"";position:absolute;top:2px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--line)}
+.tl .y{font-weight:800;color:var(--muted)}
+.tl.me::after{background:var(--c);border-color:var(--c);width:20px;height:20px;top:-1px;left:calc(50% - 10px)}
+.tl.me .y{color:var(--c)} .tl.me .n{font-weight:800}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.sides{grid-template-columns:1fr}}
+.sidebox{background:var(--bg2);border-radius:14px;padding:14px 16px}
+.sidebox h4{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.sidebox h4 .lab{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.sidebox ol,.sidebox ul{margin:0;padding-left:1.25em}
+.sidebox li{margin-bottom:.5em;line-height:1.45}
+.facts li{margin-bottom:.55em;line-height:1.5;font-size:1.02rem}
+dl.det{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+dl.det dt{color:var(--muted);font-weight:700}
+dl.det dd{margin:0}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:14px;overflow-x:auto;padding-bottom:6px}
+/* shelf diagram */
+.shelf{display:flex;gap:6px;align-items:stretch;height:150px;background:linear-gradient(#7a5233,#5a3a22);padding:14px 14px 22px;border-radius:14px;box-shadow:inset 0 -8px 0 #3d2716,var(--shadow)}
+.shelf .sec{position:relative;border-radius:6px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000) 0 5px,color-mix(in srgb,var(--c) 85%,#fff) 5px 7px);opacity:.35;transition:opacity .2s;text-decoration:none;display:block}
+.shelf .sec.on{opacity:1;outline:4px solid #fff;outline-offset:2px}
+.shelf .sec .nm{position:absolute;left:0;right:0;bottom:-20px;text-align:center;color:#f6e7d2;font-size:.78rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf .sec .div{position:absolute;left:-6px;top:-10px;width:10px;height:calc(100% + 10px);background:var(--c);border-radius:3px;box-shadow:0 0 0 2px #fff}
+.shelf .marker{position:absolute;top:-6px;bottom:-6px;width:8px;margin-left:-4px;background:#fff;border-radius:4px;box-shadow:0 0 0 3px #111,0 0 18px #fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px #111,0 0 4px #fff}}
+.spines{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:10px 4px 6px}
+.spine{flex:none;width:62px;height:150px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;padding:8px 4px;overflow:hidden;text-decoration:none;text-align:center;line-height:1.1}
+.spine.me{background:var(--c);color:#fff;border:3px solid #111;height:168px;width:72px;font-size:.88rem}
+.spine.gap{background:transparent;border:2px dashed var(--line);color:var(--muted)}
+.findhead{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.findhead img,.findhead .ph{width:100px;border-radius:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.step{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);border-top:8px solid var(--c)}
+.step .n{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.step .v{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-top:4px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+/* section page */
+.sechead{border-radius:var(--radius);background:var(--c);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sechead h1{margin:0;font-size:2.1rem}
+.list{display:grid;gap:8px;margin-top:12px}
+.li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:6px 14px 6px 6px;box-shadow:var(--shadow);text-decoration:none;min-height:72px}
+.li .num{font-weight:800;color:var(--muted);text-align:center}
+.li img,.li .ph{width:64px;height:64px;border-radius:8px;padding:6px}
+.li .ph .pt{font-size:.55rem}.li .ph .pa{display:none}
+.li .t{font-family:var(--serif);font-weight:700;font-size:1.08rem}
+.letter{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:8px 0 0 6px;color:var(--c)}
+/* pick */
+.picker{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.energy{display:flex;gap:10px}
+.energy button{flex:1;min-height:58px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.energy button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.energy small{display:block;font-weight:500;font-size:.75rem;opacity:.8}
+.picks{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+.pick{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center}
+.pick .cover,.pick .ph{width:150px;height:150px}.pick .ph{padding:10px}.pick .ph .pt{font-size:.9rem}
+.pick .meta{padding:12px 18px;display:grid;gap:5px;justify-items:start}
+.pick .t{font-family:var(--serif);font-size:1.25rem;font-weight:700}
+.pick .why{font-size:.92rem;color:var(--muted)}
+.pick .wh{background:var(--c);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:.92rem}
+/* now playing */
+.np{position:fixed;inset:0;z-index:100;background:#120d09;color:#f6ead8;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 28px 28px}
+.np .bar{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.np .bar .btn.alt{background:#2a2019;color:#f6ead8;border-color:#3d3027}
+.np .body{display:grid;grid-template-columns:minmax(300px,44vh) 1fr;gap:40px;align-items:center;max-width:1150px;margin:20px auto 0}
+@media (max-width:820px){.np .body{grid-template-columns:1fr}}
+.np .artwrap{position:relative;padding-right:22%}
+.np .artwrap img,.np .artwrap .ph{position:relative;z-index:2;border-radius:12px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
+.np .vinyl{position:absolute;top:5%;right:0;width:76%;aspect-ratio:1;border-radius:50%;z-index:1;background:repeating-radial-gradient(circle,#0b0b0b 0 2px,#1c1c1c 3px 4px);animation:rot 2.2s linear infinite}
+.np .vinyl::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--c)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.np h1{font-size:2.6rem;margin:0}
+.np .by{font-size:1.3rem;opacity:.8;font-family:var(--serif)}
+.np .ret{margin-top:20px;border:3px dashed var(--c);border-radius:18px;padding:16px 18px}
+.np .ret .k{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.np .ret .v{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-top:4px}
+.np .sidebox{background:#211912;color:#f6ead8}
+/* guest */
+.guest{max-width:1000px;margin:0 auto;text-align:center}
+.guest h1{font-size:2.6rem}
+.gmoods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+@media (max-width:760px){.gmoods{grid-template-columns:repeat(2,1fr)}}
+.gmood{min-height:120px;border-radius:22px;border:0;background:var(--card);box-shadow:var(--shadow);font-family:var(--serif);font-size:1.2rem;font-weight:700;cursor:pointer}
+.gmood .e{display:block;font-size:2.4rem;margin-bottom:4px}
+.gmood.on{outline:4px solid var(--accent)}
+/* log */
+.stat{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.stat img,.stat .ph{width:56px;height:56px;border-radius:8px;padding:4px}
+.stat .ph .pt{font-size:.5rem}.stat .ph .pa{display:none}
+.stat .n{margin-left:auto;font-weight:800;color:var(--accent);white-space:nowrap}
+.form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}
+.form input{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px}
+@media (max-width:760px){.form{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:14px;font-weight:700;z-index:200;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+.toast button{background:transparent;border:1.5px solid var(--bg);color:var(--bg);border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700}
+body.guestmode nav.tabs{visibility:hidden}
+/* print sheet */
+.printbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.printbar input{flex:1 1 320px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px}
+.sheet{background:#fff;color:#1d1712;margin-top:18px;border-radius:12px;padding:18px}
+.divcard{display:grid;grid-template-columns:1fr 190px;gap:18px;align-items:center;border:3px solid var(--c);border-radius:16px;overflow:hidden;margin-bottom:16px;break-inside:avoid;page-break-inside:avoid;background:#fff}
+.divcard .left{display:flex;align-items:stretch;height:100%}
+.divcard .tab{background:var(--c);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;letter-spacing:.2em;padding:14px 10px;text-align:center;font-size:1rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.divcard .txt{padding:16px 18px}
+.divcard .col{font-size:.85rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+.divcard .nm{font-family:var(--serif);font-size:2.05rem;font-weight:700;line-height:1.05;margin:4px 0 8px}
+.divcard .rng{font-size:1.35rem;font-weight:800}
+.divcard .cnt{font-size:.9rem;color:#6d5d4c;margin-top:6px}
+.divcard .qr{padding:10px;text-align:center;font-size:.7rem;color:#6d5d4c;word-break:break-all}
+.divcard .qr svg{width:160px;height:160px;display:block;margin:0 auto 4px}
+.npcard{border:3px dashed #1d1712;border-radius:16px;padding:22px 24px;break-inside:avoid;page-break-inside:avoid;display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:center}
+.npcard h2{font-size:2rem;margin:0 0 6px;letter-spacing:.04em}
+.npcard ol{font-size:1.08rem;line-height:1.55;margin:6px 0 0;padding-left:1.2em}
+.npcard .sw{display:flex;gap:6px;margin-top:12px}
+.npcard .sw span{flex:1;height:14px;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.npcard .line{border-bottom:2px solid #1d1712;height:32px;margin-top:8px}
+@media print{
+  @page{size:letter;margin:.45in}
+  html,body{background:#fff!important}
+  .divcard{min-height:2.85in;grid-template-columns:1fr 2.2in}
+  .divcard .nm{font-size:2.45rem}
+  .divcard .rng{font-size:1.9rem}
+  .divcard .cnt{font-size:1rem}
+  .divcard .tab{font-size:1.3rem;padding:14px 16px}
+  .divcard .qr svg{width:1.9in;height:1.9in}
+  .npcard{min-height:0}
+  header.top,.noprint,.toast{display:none!important}
+  main{padding:0}.wrap{padding:0;max-width:none}
+  .sheet{margin:0;padding:0}
+  .pb{page-break-before:always;break-before:page}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#/"><span class="disc"></span><span class="tx" id="sitetitle">Our Records</span></a>
+  <nav class="tabs" id="tabs">
+    <a href="#/" data-r="browse">🎛️ <span class="l">Browse</span></a>
+    <a href="#/pick" data-r="pick">✨ <span class="l">Pick for us</span></a>
+    <a href="#/shelf" data-r="shelf">🗄️ <span class="l">Shelf</span></a>
+    <a href="#/log" data-r="log">📈 <span class="l">Played</span></a>
+    <a href="#/wish" data-r="wish">⭐ <span class="l">Wishlist</span></a>
+    <a href="#/print" data-r="print">🖨️ <span class="l">Dividers</span></a>
+  </nav>
+  <a class="iconbtn" href="#/guest" title="Guest mode">👋 Guests</a>
+  <button class="iconbtn" id="theme" title="Light / dark">🌗</button>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<div id="overlay"></div>
+<script src="records.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>
+(function(){
+"use strict";
+const D = window.VINYL_DATA || {config:{},records:[],wishlist:[]};
+const C = D.config, R = D.records;
+const SECS = C.sections, SEC = Object.fromEntries(SECS.map(s=>[s.id,s]));
+const MOODS = C.moods, MOOD = Object.fromEntries(MOODS.map(m=>[m.id,m]));
+const BY = Object.fromEntries(R.map(r=>[r.id,r]));
+const $ = s=>document.querySelector(s), app = $("#app");
+const esc = s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem("vinyl."+k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem("vinyl."+k,JSON.stringify(v))}catch(e){}}};
+$("#sitetitle").textContent = C.title || "Our Records"; document.title = C.title || "Our Records";
+
+/* ---------- theme ---------- */
+function applyTheme(t){ if(t) document.documentElement.setAttribute("data-theme",t); }
+applyTheme(LS.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light"));
+$("#theme").onclick = ()=>{ const t = document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; applyTheme(t); LS.set("theme",t); };
+
+/* ---------- shelf order (computed, never stored) ---------- */
+const fold = s=>String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/Ø/g,"O").replace(/ø/g,"o").toLowerCase();
+const isVA = r=>/^various/i.test(r.artist);
+function sortName(r){ const base = isVA(r) ? r.title : r.artist; return fold(base).replace(/^the\s+/,"").replace(/[^a-z0-9 ]/g,"").trim(); }
+function cmp(a,b){
+  const ga = isVA(a)?1:0, gb = isVA(b)?1:0; if(ga!==gb) return ga-gb;          // named artists first, then Various Artists filed by title
+  const x = sortName(a).localeCompare(sortName(b),"en",{numeric:true}); if(x) return x;
+  const ya = parseInt(a.year)||9999, yb = parseInt(b.year)||9999; if(ya!==yb) return ya-yb;
+  return fold(a.title).localeCompare(fold(b.title));
+}
+let ORDER = {};
+function buildOrder(){ ORDER={}; SECS.forEach(s=>{ ORDER[s.id] = R.filter(r=>r.section===s.id).sort(cmp); }); }
+buildOrder();
+const letterOf = r=>{ const c = sortName(r).charAt(0).toUpperCase(); return /[0-9]/.test(c) ? "0–9" : c; };
+function shortLabel(r){
+  if(isVA(r)){ const t = r.title.split(/: | \(/)[0]; return t.length>34 ? t.slice(0,32)+"…" : t; }
+  const same = ORDER[r.section].filter(x=>x.artist===r.artist).length > 1;
+  return same ? `${r.artist} – ${r.title}` : r.artist;
+}
+function where(r){
+  const list = ORDER[r.section], i = list.indexOf(r), n = list.length;
+  const prev = list[i-1], next = list[i+1], s = SEC[r.section];
+  const f = (i+.5)/n;
+  const frac = f<.12?"right at the front": f<.3?"about 1/4 of the way in": f<.42?"about 1/3 of the way in": f<.58?"about halfway in": f<.7?"about 2/3 of the way in": f<.88?"about 3/4 of the way in":"near the end";
+  let between;
+  if(prev && next) between = `between <b>${esc(shortLabel(prev))}</b> and <b>${esc(shortLabel(next))}</b>`;
+  else if(next) between = `first in the section, before <b>${esc(shortLabel(next))}</b>`;
+  else if(prev) between = `last in the section, after <b>${esc(shortLabel(prev))}</b>`;
+  else between = "the only record in this section";
+  const letter = (isVA(r) ? "Various · " : "") + letterOf(r);
+  return {s, i, n, prev, next, frac, f, letter, between,
+    html:`${esc(s.short)} · ${esc(letter)} · ${between}`,
+    text:`${s.short} · ${letter} · ` + between.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"')};
+}
+function range(sid){
+  const l = ORDER[sid], named = l.filter(r=>!isVA(r)), va = l.filter(isVA);
+  const a0 = named.length?letterOf(named[0]):"", a1 = named.length?letterOf(named[named.length-1]):"";
+  let t = !named.length ? "" : a0==="0–9" ? `${named[0].artist}, then ${letterOf(named[1])}–${a1}` : `${a0}–${a1}`;
+  if(va.length) t += (t?", then ":"") + "Various Artists A–Z by title";
+  return {t, first: l[0], last: l[l.length-1], named: named.length, va: va.length};
+}
+
+/* ---------- plays, wishlist ---------- */
+let plays = LS.get("plays", []);
+const playCount = id=>plays.filter(p=>p.id===id).length;
+const lastPlay = id=>{ for(let i=plays.length-1;i>=0;i--) if(plays[i].id===id) return plays[i].t; return 0; };
+function logPlay(id){ plays.push({id,t:Date.now()}); LS.set("plays",plays); }
+function undoPlay(){ plays.pop(); LS.set("plays",plays); }
+function ago(t){ const d=(Date.now()-t)/864e5; return d<1?"today":d<2?"yesterday":d<30?Math.round(d)+" days ago":d<365?Math.round(d/30)+" months ago":"over a year ago"; }
+function toast(msg, undo){
+  const el=document.createElement("div"); el.className="toast"; el.innerHTML=`<span>${esc(msg)}</span>`;
+  if(undo){ const b=document.createElement("button"); b.textContent="Undo"; b.onclick=()=>{undo(); el.remove(); route();}; el.appendChild(b); }
+  document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
+}
+
+/* ---------- covers ---------- */
+function ph(r, cls=""){ const s=SEC[r.section]; return `<div class="ph ${cls}" style="--c:${s.color}"><div class="pt">${esc(r.title)}</div><div class="pa">${esc(isVA(r)?"Various Artists":r.artist)}</div></div>`; }
+function cover(r, cls="cover"){
+  if(!r.cover) return ph(r);
+  return `<img class="${cls}" src="${esc(r.cover)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.outerHTML=window.__ph('${r.id}')">`;
+}
+window.__ph = id=>ph(BY[id]);
+const secVar = r=>`--c:${SEC[r.section].color}`;
+function tile(r){
+  const w = where(r);
+  return `<a class="tile" style="${secVar(r)}" href="#/album/${r.id}">${cover(r)}<div class="band"></div>
+    <span class="where">${esc(w.s.short.split(" ")[0])} · ${esc(letterOf(r))}</span>
+    <div class="meta"><div class="t">${esc(r.title)}</div><div class="a">${esc(r.artist)}${r.year?` · ${esc(r.year)}`:""}</div></div></a>`;
+}
+
+/* ---------- views ---------- */
+let state = LS.get("browse", {mood:"", sec:"", energy:"", q:""});
+function viewBrowse(){
+  const q = fold(state.q||"");
+  let list = R.filter(r=>(!state.mood||r.moods.includes(state.mood)) && (!state.sec||r.section===state.sec)
+    && (!state.energy || (state.energy==="lo"? r.energy<=2 : state.energy==="mid"? r.energy===3 : r.energy>=4))
+    && (!q || fold(r.artist+" "+r.title+" "+(r.label||"")+" "+r.genre).includes(q)));
+  list.sort((a,b)=> SECS.findIndex(s=>s.id===a.section)-SECS.findIndex(s=>s.id===b.section) || ORDER[a.section].indexOf(a)-ORDER[b.section].indexOf(b));
+  app.innerHTML = `
+  <div class="hero"><h1>What are we in the mood for?</h1><a class="btn big" href="#/pick">✨ Pick something for us</a></div>
+  <div class="filters">
+    <input class="searchbox" id="q" type="search" placeholder="Search ${R.length} records by artist, album or label…" value="${esc(state.q||"")}">
+    <div class="row"><span class="lbl">Vibe</span><div class="chips">${MOODS.map(m=>`<span class="chip ${state.mood===m.id?"on":""}" data-mood="${m.id}">${m.emoji} ${esc(m.name)}</span>`).join("")}</div></div>
+    <div class="row"><span class="lbl">Energy</span><div class="chips">${[["lo","🌿 Mellow"],["mid","🙂 Medium"],["hi","🔥 Lively"]].map(([k,n])=>`<span class="chip ${state.energy===k?"on":""}" data-en="${k}">${n}</span>`).join("")}</div></div>
+    <div class="row"><span class="lbl">Section</span><div class="chips">${SECS.map(s=>`<span class="chip sec ${state.sec===s.id?"on":""}" style="--c:${s.color}" data-sec="${s.id}"><span class="dot"></span>${esc(s.short)}</span>`).join("")}</div></div>
+  </div>
+  <div class="muted" style="margin-bottom:12px">${list.length} record${list.length===1?"":"s"}${state.mood||state.sec||state.energy||state.q?` · <a href="#/" id="clr">clear filters</a>`:""} · shown in shelf order</div>
+  ${list.length?`<div class="grid">${list.map(tile).join("")}</div>`:`<div class="empty">Nothing matches. Try another vibe.</div>`}`;
+  const save=()=>{LS.set("browse",state); viewBrowse();};
+  app.querySelectorAll("[data-mood]").forEach(e=>e.onclick=()=>{state.mood = state.mood===e.dataset.mood?"":e.dataset.mood; save();});
+  app.querySelectorAll("[data-en]").forEach(e=>e.onclick=()=>{state.energy = state.energy===e.dataset.en?"":e.dataset.en; save();});
+  app.querySelectorAll("[data-sec]").forEach(e=>e.onclick=()=>{state.sec = state.sec===e.dataset.sec?"":e.dataset.sec; save();});
+  const qi=$("#q"); let tm; qi.oninput=()=>{clearTimeout(tm); tm=setTimeout(()=>{state.q=qi.value; LS.set("browse",state); const pos=qi.selectionStart; viewBrowse(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos);},250);};
+  const c=$("#clr"); if(c) c.onclick=(e)=>{e.preventDefault(); state={mood:"",sec:"",energy:"",q:""}; save();};
+}
+
+function bullets(arr){ return arr.map(x=>{ const [a,...b]=String(x).split(" — "); return `<li><b>${esc(a)}</b>${b.length?` — ${esc(b.join(" — "))}`:""}</li>`; }).join(""); }
+function similar(r){
+  return R.filter(x=>x!==r && x.artist!==r.artist).map(x=>({x,s:(x.section===r.section?2:0)+x.moods.filter(m=>r.moods.includes(m)).length*1.5-Math.abs(x.energy-r.energy)*.5+Math.random()*.6}))
+   .sort((a,b)=>b.s-a.s).slice(0,8).map(o=>o.x);
+}
+function viewAlbum(id){
+  const r = BY[id]; if(!r) return notFound();
+  const w = where(r), n = r.notes||{}, s = w.s;
+  const tl = (n.career||[]);
+  const tnorm = fold(r.title).replace(/[^a-z0-9]/g,"");
+  const pc = playCount(id);
+  app.innerHTML = `
+  <div class="album" style="--c:${s.color}">
+    <div class="side">
+      <div class="art big">${cover(r)}</div>
+      <div class="loctag"><div class="k">On the shelf</div><div class="v">${w.html}</div>
+        <div class="s">${esc(s.name)} divider · ${esc(w.frac)} (${w.i+1} of ${w.n})</div></div>
+      <div class="btnrow">
+        <a class="btn" style="background:${s.color}" href="#/find/${r.id}">📍 Find it</a>
+        <a class="btn alt" href="#/playing/${r.id}">▶︎ Now playing</a>
+      </div>
+      <div class="muted" style="margin-top:10px;font-size:.9rem">${pc?`Played ${pc}× · last ${ago(lastPlay(id))}`:"Not played yet"}</div>
+    </div>
+    <div>
+      <div class="title"><h1>${esc(r.title)}</h1><div class="by">${esc(r.artist)}${r.year?` · ${esc(r.year)}`:""}</div></div>
+      <div class="pills">${r.moods.map(m=>`<a class="tag" href="#/" data-gomood="${m}">${MOOD[m].emoji} ${esc(MOOD[m].name)}</a>`).join("")}
+        <span class="tag">Energy ${"●".repeat(r.energy)}${"○".repeat(5-r.energy)}</span>
+        ${r.uncertain?`<span class="tag" style="background:#f4d58d;color:#5b4300">Title still to confirm</span>`:""}</div>
+      ${n.blurb?`<div class="card"><h3>The backstory</h3><p>${esc(n.blurb)}</p></div>`:""}
+      ${tl.length?`<div class="card"><h3>Where it fits</h3><div class="timeline">${tl.map(([y,t])=>{const me = fold(t).replace(/[^a-z0-9]/g,"").includes(tnorm)||tnorm.includes(fold(t).replace(/[^a-z0-9]/g,"")); return `<div class="tl ${me?"me":""}"><div class="y">${esc(y)}</div><div class="n">${esc(t)}</div></div>`;}).join("")}</div><div class="muted" style="font-size:.85rem;margin-top:6px">Selected major releases, not a full discography.</div></div>`:""}
+      ${(n.A||n.B)?`<div class="card"><h3>What to listen for</h3><div class="sides">
+          ${n.A?`<div class="sidebox"><h4><span class="lab">A</span>Side A</h4><ol>${bullets(n.A)}</ol></div>`:""}
+          ${n.B?`<div class="sidebox"><h4><span class="lab">B</span>Side B</h4><ol>${bullets(n.B)}</ol></div>`:""}</div>
+          ${n.listen?`<p style="margin-top:10px">${esc(n.listen)}</p>`:""}</div>`
+        : (n.keys||n.listen)?`<div class="card"><h3>What to listen for</h3>${n.keys?`<div class="sidebox"><h4><span class="lab">♪</span>Key tracks <span class="muted" style="font-size:.8rem;font-family:var(--sans);font-weight:500">(check the label for which side)</span></h4><ul>${bullets(n.keys)}</ul></div>`:""}${n.listen?`<p style="margin-top:10px">${esc(n.listen)}</p>`:""}</div>`:""}
+      ${(n.facts&&n.facts.length)?`<div class="card"><h3>Fun facts</h3><ul class="facts">${n.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
+      <div class="card"><h3>The details</h3><dl class="det">
+        ${r.year?`<dt>Year</dt><dd>${esc(r.year)}${r.yearNote?` (${esc(r.yearNote)})`:""}</dd>`:""}
+        ${r.label?`<dt>Label</dt><dd>${esc(r.label)}</dd>`:""}
+        <dt>Format</dt><dd>${esc(r.format)}</dd><dt>Genre</dt><dd>${esc(r.genre)}</dd>
+        <dt>Section</dt><dd><span class="tag" style="background:${s.color};color:#fff">${esc(s.name)}</span></dd></dl></div>
+      <div class="card"><h3>If you like this</h3><div class="hscroll">${similar(r).map(tile).join("")}</div></div>
+    </div>
+  </div>`;
+  app.querySelectorAll("[data-gomood]").forEach(a=>a.onclick=()=>{state={mood:a.dataset.gomood,sec:"",energy:"",q:""}; LS.set("browse",state);});
+}
+
+function shelfDiagram(target){
+  const total = R.length;
+  return `<div class="shelf">${SECS.map(s=>{
+    const n = ORDER[s.id].length, on = !target || target.section===s.id;
+    let mk = "";
+    if(target && target.section===s.id){ const w = where(target); mk = `<span class="marker" style="left:${(w.f*100).toFixed(1)}%"></span>`; }
+    return `<a class="sec ${on?"on":""}" href="#/section/${s.id}" style="--c:${s.color};flex:${Math.max(n,4)} 1 0"><span class="div"></span>${mk}<span class="nm">${esc(s.short)} (${n})</span></a>`;
+  }).join("")}</div>`;
+}
+function viewFind(id){
+  const r = BY[id]; if(!r) return notFound();
+  const w = where(r), s = w.s, list = ORDER[r.section];
+  const idx = w.i, from = Math.max(0, idx-3), to = Math.min(list.length, idx+4);
+  const secNo = SECS.indexOf(s)+1;
+  app.innerHTML = `
+  <div style="--c:${s.color}">
+    <div class="findhead">
+      <div><h1 style="font-size:2.2rem;margin:0">Find <i>${esc(r.title)}</i></h1>
+      <div class="muted" style="font-size:1.1rem">${esc(r.artist)}</div></div>
+      <a href="#/album/${r.id}" style="width:100px;display:block;border-radius:12px;overflow:hidden">${cover(r)}</a>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1 · Section</div><div class="v"><span style="color:${s.color}">●</span> ${esc(s.name)}</div><div class="muted">${["1st","2nd","3rd","4th","5th"][secNo-1]} of 5 sections from the left</div></div>
+      <div class="step"><div class="n">2 · How far in</div><div class="v">${esc(w.frac[0].toUpperCase()+w.frac.slice(1))}</div><div class="muted">Record ${w.i+1} of ${w.n} · filed under “${esc(w.letter)}”</div></div>
+      <div class="step"><div class="n">3 · Look between</div><div class="v" style="font-size:1.1rem">${w.prev?esc(shortLabel(w.prev)):"the divider"}<br><span class="muted">and</span> ${w.next?esc(shortLabel(w.next)):"the next divider"}</div></div>
+    </div>
+    <h3 style="margin-top:18px">The shelf, left to right</h3>
+    ${shelfDiagram(r)}
+    <h3 style="margin-top:30px">Close up: the spines around it</h3>
+    <div class="spines">${from>0?`<div class="spine gap">…${from} before</div>`:`<div class="spine gap" style="border-color:${s.color};color:${s.color}">${esc(s.short)} divider</div>`}
+      ${list.slice(from,to).map(x=>`<a class="spine ${x===r?"me":""}" href="#/album/${x.id}">${esc(isVA(x)?x.title:x.artist)}</a>`).join("")}
+      ${to<list.length?`<div class="spine gap">${list.length-to} more…</div>`:`<div class="spine gap">end of section</div>`}</div>
+    <div class="btnrow" style="max-width:640px">
+      <a class="btn big" style="background:${s.color}" href="#/playing/${r.id}">Got it! ▶︎ Now playing</a>
+      <a class="btn alt big" href="#/section/${s.id}">See the whole ${esc(s.short)} section</a>
+    </div>
+  </div>`;
+}
+
+function viewShelf(){
+  app.innerHTML = `<div class="hero"><h1>The shelf</h1><span class="muted">Five colored dividers, left to right. Inside each one, records are A–Z by artist (ignoring “The”).</span></div>
+  ${shelfDiagram(null)}
+  <div class="list" style="margin-top:34px">${SECS.map((s,i)=>{ const g=range(s.id); return `
+    <a class="li" style="--c:${s.color};grid-template-columns:20px 1fr auto" href="#/section/${s.id}">
+      <span style="width:20px;height:60px;border-radius:6px;background:${s.color}"></span>
+      <div><div class="t">${i+1}. ${esc(s.name)}</div><div class="muted">${esc(g.t)} · ${ORDER[s.id].length} records · starts with ${esc(g.first?shortLabel(g.first):"—")}</div></div>
+      <span class="tag" style="background:${s.color};color:#fff">Open ›</span></a>`;}).join("")}</div>`;
+}
+function viewSection(sid){
+  const s = SEC[sid]; if(!s) return notFound();
+  const list = ORDER[sid], g = range(sid); let lastL = null;
+  app.innerHTML = `<div style="--c:${s.color}">
+   <div class="sechead"><div><div style="font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85">Section ${SECS.indexOf(s)+1} of 5</div><h1>${esc(s.name)}</h1><div>${esc(g.t)} · ${list.length} records, in shelf order</div></div>
+     <a class="btn alt" href="#/" id="secbrowse">Browse covers</a></div>
+   <div class="list">${list.map((r,i)=>{ const L = (isVA(r)?"Various · ":"")+letterOf(r); const head = L!==lastL ? `<div class="letter">${esc(L)}</div>`:""; lastL=L;
+     return head+`<a class="li" href="#/album/${r.id}">${r.cover?`<img src="${esc(r.cover)}" alt="" loading="lazy" onerror="this.outerHTML=window.__ph('${r.id}')">`:ph(r)}
+       <div><div class="t">${esc(r.title)}</div><div class="muted">${esc(r.artist)}${r.year?` · ${esc(r.year)}`:""}${/single|2-LP|4-LP|box|Multi/i.test(r.format)?` · ${esc(r.format.split(/[(,]/)[0].trim())}`:""}</div></div>
+       <span class="tag">${r.moods.map(m=>MOOD[m].emoji).join(" ")}</span></a>`;}).join("")}</div></div>`;
+  $("#secbrowse").onclick=()=>{state={mood:"",sec:sid,energy:"",q:""}; LS.set("browse",state);};
+}
+
+/* pick for us */
+let pickState = LS.get("pick",{mood:"",energy:3});
+function pickThree(mood, energy, exclude=[]){
+  const now = Date.now();
+  const score = r=>{ const lp = lastPlay(r.id); const fresh = lp? Math.min(1,(now-lp)/(30*864e5)) : 1.2; return Math.random()*(0.6+fresh) + (mood&&r.moods[0]===mood?.25:0); };
+  for(const tol of [0,1,2,5]){
+    const c = R.filter(r=>(!mood||r.moods.includes(mood)) && Math.abs(r.energy-energy)<=tol && !exclude.includes(r.id));
+    if(c.length>=3 || tol===5){
+      const out=[], seen=new Set();
+      c.map(r=>({r,s:score(r)})).sort((a,b)=>b.s-a.s).forEach(({r})=>{ if(out.length<3 && !seen.has(r.artist)){ out.push(r); seen.add(r.artist);} });
+      return out;
+    }
+  }
+  return [];
+}
+function pickCard(r){
+  const w = where(r), n=r.notes||{};
+  const hook = (n.blurb||"").split(/(?<=\.)\s/)[0];
+  return `<a class="pick" style="${secVar(r)}" href="#/album/${r.id}">${cover(r)}<div class="meta">
+    <div class="t">${esc(r.title)}</div><div class="muted">${esc(r.artist)}${r.year?` · ${esc(r.year)}`:""}</div>
+    ${hook?`<div class="why">${esc(hook)}</div>`:""}
+    <div class="wh">📍 ${esc(w.s.short)} · ${esc(w.letter)} · ${esc(w.frac)}</div></div></a>`;
+}
+function underplayed(){
+  const counts={}; plays.forEach(p=>{ const r=BY[p.id]; if(r) counts[r.artist]=(counts[r.artist]||0)+1; });
+  const artists=[...new Set(R.map(r=>r.artist))].filter(a=>!/^various/i.test(a)).sort(()=>Math.random()-.5).sort((a,b)=>(counts[a]||0)-(counts[b]||0));
+  return artists.slice(0,10).map(a=>{ const rs=R.filter(r=>r.artist===a); return rs[Math.floor(Math.random()*rs.length)]; });
+}
+let lastPicks=[];
+function viewPick(again){
+  if(!again || !lastPicks.length) lastPicks = pickThree(pickState.mood, pickState.energy);
+  const en = [[1,"Hushed"],[2,"Easy"],[3,"Groovy"],[4,"Lively"],[5,"Party"]];
+  app.innerHTML = `<div class="picker">
+    <div class="hero"><h1>Pick something for us</h1><button class="btn big" id="again">🎲 Shuffle 3 more</button></div>
+    <div class="row"><span class="lbl">Mood</span><div class="chips"><span class="chip ${!pickState.mood?"on":""}" data-pm="">🎶 Anything</span>${MOODS.map(m=>`<span class="chip ${pickState.mood===m.id?"on":""}" data-pm="${m.id}">${m.emoji} ${esc(m.name)}</span>`).join("")}</div></div>
+    <div class="row"><span class="lbl">Energy</span><div class="energy" style="flex:1">${en.map(([v,l])=>`<button data-pe="${v}" class="${pickState.energy===v?"on":""}">${"●".repeat(v)}<small>${l}</small></button>`).join("")}</div></div>
+    <div class="picks">${lastPicks.map(pickCard).join("") || `<div class="empty">Nothing fits. Try another mood.</div>`}</div>
+    <div class="card"><h3>Artists you don't usually play</h3><p class="muted" style="margin-top:0">Based on the play log. The ones you've played least come first.</p><div class="hscroll">${underplayed().map(tile).join("")}</div></div>
+  </div>`;
+  app.querySelectorAll("[data-pm]").forEach(e=>e.onclick=()=>{pickState.mood=e.dataset.pm; LS.set("pick",pickState); viewPick();});
+  app.querySelectorAll("[data-pe]").forEach(e=>e.onclick=()=>{pickState.energy=+e.dataset.pe; LS.set("pick",pickState); viewPick();});
+  $("#again").onclick=()=>{ lastPicks = pickThree(pickState.mood,pickState.energy,lastPicks.map(r=>r.id)); viewPick(true); };
+}
+
+/* now playing overlay */
+function viewPlaying(id){
+  const r = BY[id]; if(!r) return notFound();
+  const w = where(r), s=w.s, n=r.notes||{};
+  const recent = plays.length && plays[plays.length-1].id===id && Date.now()-plays[plays.length-1].t < 30*60e3;
+  if(!recent){ logPlay(id); toast(`Logged a play of ${r.title}`, undoPlay); }
+  $("#overlay").innerHTML = `<div class="np" style="--c:${s.color}">
+    <div class="bar"><span style="font-weight:800;letter-spacing:.14em;color:${s.color}">● NOW PLAYING</span>
+      <span><a class="btn alt" href="#/album/${r.id}">Album notes</a> <a class="btn" style="background:${s.color}" href="#/album/${r.id}" id="done">✓ Done, it's back</a></span></div>
+    <div class="body">
+      <div class="artwrap"><div class="vinyl"></div>${cover(r)}</div>
+      <div><h1>${esc(r.title)}</h1><div class="by">${esc(r.artist)}${r.year?` · ${esc(r.year)}`:""}</div>
+        <div class="ret"><div class="k">Return slot: when the side is over</div><div class="v">${w.html}</div><div style="opacity:.8;margin-top:4px">${esc(s.name)} divider · ${esc(w.frac)}</div></div>
+        ${(n.A||n.B)?`<div class="sides" style="margin-top:18px">${n.A?`<div class="sidebox"><h4><span class="lab">A</span>Side A</h4><ol>${bullets(n.A)}</ol></div>`:""}${n.B?`<div class="sidebox"><h4><span class="lab">B</span>Side B</h4><ol>${bullets(n.B)}</ol></div>`:""}</div>`
+         : n.keys?`<div class="sidebox" style="margin-top:18px"><h4><span class="lab">♪</span>Listen for</h4><ul>${bullets(n.keys)}</ul></div>`: n.listen?`<p style="margin-top:18px;font-size:1.1rem;line-height:1.5">${esc(n.listen)}</p>`:""}
+      </div></div></div>`;
+}
+
+function viewLog(){
+  const counts={}; plays.forEach(p=>counts[p.id]=(counts[p.id]||0)+1);
+  const top=Object.entries(counts).filter(([id])=>BY[id]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const recent=plays.slice(-15).reverse().filter(p=>BY[p.id]);
+  const bySec={}; plays.forEach(p=>{const r=BY[p.id]; if(r) bySec[r.section]=(bySec[r.section]||0)+1;});
+  const never=R.filter(r=>!counts[r.id]).length;
+  const row=(r,right)=>`<a class="stat" href="#/album/${r.id}">${r.cover?`<img src="${esc(r.cover)}" alt="" loading="lazy" onerror="this.outerHTML=window.__ph('${r.id}')">`:ph(r)}<div><b>${esc(r.title)}</b><div class="muted">${esc(r.artist)}</div></div><span class="n">${right}</span></a>`;
+  app.innerHTML = `<div class="hero"><h1>What we've been playing</h1><span class="muted">${plays.length} plays logged · ${never} of ${R.length} records not played yet</span></div>
+  <div class="card"><h3>By section</h3><div class="chips">${SECS.map(s=>`<span class="chip sec on" style="--c:${s.color}">${esc(s.short)}: ${bySec[s.id]||0}</span>`).join("")}</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
+   <div class="card"><h3>Most played</h3>${top.length?top.map(([id,c])=>row(BY[id],c+"×")).join(""):`<p class="muted">Nothing yet. Tap “Now playing” on any album and it's logged here (on this iPad).</p>`}</div>
+   <div class="card"><h3>Recently</h3>${recent.length?recent.map(p=>row(BY[p.id],ago(p.t))).join(""):`<p class="muted">No plays yet.</p>`}</div></div>
+  ${plays.length?`<p><button class="btn alt" id="clearlog">Clear play log</button></p>`:""}`;
+  const c=$("#clearlog"); if(c) c.onclick=()=>{ if(confirm("Clear the whole play log on this device?")){ plays=[]; LS.set("plays",plays); viewLog(); } };
+}
+
+function viewWish(){
+  let wl = LS.get("wish", D.wishlist||[]);
+  app.innerHTML = `<div class="hero"><h1>Wishlist</h1><span class="muted">Records we want next. Saved on this device.</span></div>
+   <div class="card"><div class="form"><input id="wa" placeholder="Artist"><input id="wt" placeholder="Album"><input id="wn" placeholder="Note (pressing, price, where we heard it)"><button class="btn" id="wadd">Add</button></div></div>
+   <div class="card">${wl.length?wl.map((w,i)=>`<div class="stat"><div><b>${esc(w.title)}</b><div class="muted">${esc(w.artist)}${w.note?` · ${esc(w.note)}`:""}</div></div><button class="btn alt n" data-del="${i}" style="min-height:44px">Remove</button></div>`).join(""):`<p class="muted">Empty for now. Add the next one you're hunting for.</p>`}</div>`;
+  $("#wadd").onclick=()=>{ const a=$("#wa").value.trim(), t=$("#wt").value.trim(); if(!a&&!t) return; wl.push({artist:a,title:t,note:$("#wn").value.trim()}); LS.set("wish",wl); viewWish(); };
+  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ wl.splice(+b.dataset.del,1); LS.set("wish",wl); viewWish(); });
+}
+
+let gMood="";
+function viewGuest(){
+  const picks = gMood ? pickThree(gMood, ({sunday:2,dinner:3,late:2,dance:5,road:4,deep:2,holiday:3})[gMood]||3) : [];
+  app.innerHTML = `<div class="guest"><h1>Welcome! Put on a record 🎶</h1><p class="muted" style="font-size:1.15rem">Tap a vibe, pick one of the three, then follow the colored tag to find it on the shelf.</p>
+    <div class="gmoods">${MOODS.map(m=>`<button class="gmood ${gMood===m.id?"on":""}" data-g="${m.id}"><span class="e">${m.emoji}</span>${esc(m.name)}</button>`).join("")}<button class="gmood" data-g="">🔙 <br>Back to the full site</button></div>
+    ${picks.length?`<div class="picks" style="text-align:left">${picks.map(pickCard).join("")}</div><p><button class="btn big" id="gmore">🎲 Show me 3 others</button></p>`:""}
+    <p class="muted" style="margin-top:26px">Putting a record back? Open it here and the tag shows its exact spot.</p></div>`;
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ if(!b.dataset.g){ location.hash="#/"; return;} gMood=b.dataset.g; viewGuest(); });
+  const m=$("#gmore"); if(m) m.onclick=viewGuest;
+}
+
+function qr(url){
+  if(typeof window.qrcode==="function"){ try{ const q=window.qrcode(0,"M"); q.addData(url); q.make(); return q.createSvgTag({cellSize:4,margin:1,scalable:true}); }catch(e){} }
+  return `<div style="border:2px dashed #999;padding:20px">QR unavailable</div>`;
+}
+function baseUrl(){
+  const saved = LS.get("siteUrl","");
+  if(saved) return saved;
+  if(/^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.host)) return location.href.split("#")[0];
+  return C.siteUrl;
+}
+function viewPrint(){
+  const u = baseUrl().replace(/#.*$/,"");
+  const placeholder = /YOUR-USERNAME/.test(u);
+  app.innerHTML = `<div class="noprint"><div class="hero"><h1>Printable dividers</h1><button class="btn big" onclick="window.print()">🖨️ Print</button></div>
+   <p class="muted">One label per section: tape them to the divider cards, in this order, left to right. Each QR code opens that section on the site. The last card stands by the turntable.</p>
+   <div class="printbar"><input id="su" value="${esc(u)}" placeholder="https://you.github.io/vinyl/"><button class="btn alt" id="susave">Use this site URL</button></div>
+   ${placeholder?`<p style="color:#b23b1e;font-weight:700">Set the site URL above (your GitHub Pages address) before printing, so the QR codes point to the right place.</p>`:""}</div>
+  <div class="sheet">
+   ${SECS.map((s,i)=>{ const g=range(s.id); const url=u+"#/section/"+s.id; return `
+    <div class="divcard ${i===3?"pb":""}" style="--c:${s.color}">
+      <div class="left"><div class="tab">${["ORANGE","BLUE","GREEN","PURPLE","RED"][i]||""}</div>
+        <div class="txt"><div class="col">${["Orange","Blue","Green","Purple","Red"][i]} · Section ${i+1} of 5</div><div class="nm">${esc(s.name)}</div>
+          <div class="rng">${esc(g.t)}</div>
+          <div class="cnt">${esc(g.first?shortLabel(g.first):"")} → ${esc(g.last?shortLabel(g.last):"")} · ${ORDER[s.id].length} records · A–Z by artist, ignoring “The”</div></div></div>
+      <div class="qr">${qr(url)}<div>${esc(url.replace(/^https?:\/\//,""))}</div></div></div>`;}).join("")}
+   <div class="npcard" style="margin-top:10px">
+     <div><h2>▶︎ NOW PLAYING</h2>
+       <div style="font-size:1.05rem">Leave the empty sleeve here while the record spins.</div>
+       <ol><li>Open the album on the iPad and tap <b>Now playing</b>.</li><li>The colored <b>Return slot</b> tag shows the section and the two records it goes between.</li><li>Back in the sleeve, then into that slot. Nothing gets stranded!</li></ol>
+       <div class="line"></div><div style="font-size:.85rem;color:#6d5d4c">Return slot (pencil it in if you like): section · between ________ and ________</div>
+       <div class="sw">${SECS.map(s=>`<span style="background:${s.color}"></span>`).join("")}</div></div>
+     <div class="qr" style="text-align:center;font-size:.7rem;color:#6d5d4c">${qr(u+"#/pick")}<div>Pick something for us</div></div>
+   </div>
+  </div>`;
+  $("#susave").onclick=()=>{ let v=$("#su").value.trim(); if(v && !/\/$/.test(v) && !/\.html?$/.test(v)) v+="/"; LS.set("siteUrl",v); viewPrint(); };
+}
+function notFound(){ app.innerHTML = `<div class="empty"><h2>Can't find that one</h2><a class="btn" href="#/">Back to browsing</a></div>`; }
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash.replace(/^#\/?/,""); const [v,arg] = h.split("/");
+  if(v!=="playing") $("#overlay").innerHTML="";
+  const tab = {"":"browse",pick:"pick",shelf:"shelf",section:"shelf",find:"shelf",log:"log",wish:"wish",print:"print"}[v||""];
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.r===tab));
+  document.body.classList.toggle("guestmode", v==="guest");
+  ({"":viewBrowse,album:()=>viewAlbum(arg),find:()=>viewFind(arg),shelf:viewShelf,section:()=>viewSection(arg),pick:()=>viewPick(),
+    playing:()=>{ if(!app.innerHTML) viewAlbum(arg); viewPlaying(arg); },log:viewLog,wish:viewWish,guest:viewGuest,print:viewPrint}[v||""]||notFound)();
+  if(v!=="playing") window.scrollTo(0,0);
+}
+window.__vinylRoute = route;
+window.__vinylWhere = id=>where(BY[id]).text;
+window.addEventListener("hashchange", route);
+route();
+})();
+</script>
+</body>
+</html>
