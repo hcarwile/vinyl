@@ -1,0 +1,38 @@
+const { chromium } = require('playwright-core');
+(async()=>{
+  const b = await chromium.launch({executablePath:'/usr/bin/google-chrome', args:['--no-sandbox']});
+  const errs=[];
+  const url='file:///workspace/vinyl-site/index.html';
+  const out='/workspace/vinyl-site/screenshots-preview/';
+  const ctx = await b.newContext({viewport:{width:1180,height:820}, deviceScaleFactor:2, colorScheme:'light', hasTouch:true});
+  const p = await ctx.newPage();
+  p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
+  p.on('pageerror', e=>errs.push('PAGEERROR '+e.message));
+  const go = async h=>{ await p.goto(url+h); await p.waitForTimeout(900); };
+  const only = process.argv[2]||'all';
+  await go('#/'); await p.evaluate(()=>{localStorage.clear(); localStorage.setItem('vinyl.theme','"light"');});
+  await go('#/'); 
+  // vibe browse: pick "dinner party"
+  await p.click('[data-mood="dinner"]'); await p.waitForTimeout(1200);
+  await p.screenshot({path:out+'1-vibe-browse.png'});
+  await go('#/album/the-isley-brothers-the-heat-is-on'); await p.waitForTimeout(600);
+  await p.screenshot({path:out+'2-album-heat-is-on.png'});
+  await p.screenshot({path:out+'2b-album-heat-is-on-full.png', fullPage:true});
+  await go('#/find/the-isley-brothers-the-heat-is-on');
+  await p.screenshot({path:out+'3-find-it.png'});
+  await go('#/pick'); await p.screenshot({path:out+'x-pick.png'});
+  await go('#/section/holiday'); await p.screenshot({path:out+'x-section.png'});
+  await go('#/playing/silk-sonic-bruno-mars-anderson-an-evening-with-silk-sonic'); await p.screenshot({path:out+'x-playing.png'});
+  await go('#/guest'); await p.click('[data-g="dance"]'); await p.waitForTimeout(800); await p.screenshot({path:out+'x-guest.png'});
+  await p.evaluate(()=>localStorage.setItem('vinyl.theme','"dark"'));
+  await go('#/album/silk-sonic-bruno-mars-anderson-an-evening-with-silk-sonic'); await p.screenshot({path:out+'x-album-dark.png'});
+  await p.evaluate(()=>localStorage.setItem('vinyl.theme','"light"'));
+  await go('#/print'); await p.waitForTimeout(600);
+  await p.evaluate(()=>{localStorage.setItem('vinyl.siteUrl','"https://YOUR-USERNAME.github.io/vinyl/"')});
+  await p.pdf({path:'/workspace/vinyl-site/divider-sheet.pdf', format:'Letter', printBackground:true});
+  await p.screenshot({path:out+'4-divider-sheet.png', fullPage:true});
+  const tags = await p.evaluate(()=>['the-isley-brothers-the-heat-is-on','jermaine-jackson-let-s-get-serious','various-artists-elf-music-from-the-major-motion-picture','52nd-street-tell-me-how-it-feels','michael-buble-christmas'].map(i=>window.__vinylWhere(i)));
+  console.log(tags.join('\n'));
+  console.log('errors', errs);
+  await b.close();
+})();
