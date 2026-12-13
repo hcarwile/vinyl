@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pinestraw Sky">
+  <title>Pinestraw Sky</title>
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACq0lEQVR42u3csQ6CMBSGUTYdfP9ndHFz18TdhCZQ7v17hm+m3B4XC2y3++MjpbQZgoCWgJaAloAW0BLQEtAS0BLQAloCWgJaAloCWkBLQEtAS0BLQAtoCWgJaAloCegrer7ev8wCaKAFNNBAC2igtR8z1EADLaCBBtoggAZa45ihBhpoAQ000AIaaI1jhhpooAU00EBrEmaogQZaQAMNtIAGWuOYoQYaaAENNNACGmiNY4YaaKAFNNBAC2igYX5DDTTQQAMNtICuihlqoIEW0EADLaCBhhlqoIEGGmigBTTQQGsGZqiBBlpAAw20gAYaZqiBBhpooIEW0GUxQw000AIaaKAFNNAwQw000EADDTTQhgA00CCDDTTEcAMNMdxAhyOGG+hIwIAvDHoVxKvj3iCGG2iI4QYaYMCBhhjuTNCAwd0eNEhwtwcNDNytQUMBeHvQNh7uCNA2GWygi27M7GsCDfSpm1BhHUADfdjAq64N6AVBd7mXlJkD3WCY1g501OCSIABdZHDpB0Ip9xd9sJJyxLrasXKXeygJ2tN/PeYA9J8heCY743nkJUF73cu7f0ADLaCBBlplQJsv0EALaKCBFtBAAw000EAL6AzUZgs00AIaaKB1MmhzBRpoAQ000AIaaKCBBhpoAZ2B2kyBBlpAAw20gj7KArSABhpooIEGWkADLaCBBlrnoTZLoIEW0EADrZNBmyPQQAtooIEW0EADDTTQQAtooAV0OdRmCDTQAtrDSUBr4mcMwAY6BjLUQMdBBhvoWMxgAx0HGWqgyx6WgA10O8z+twa6PegrfkD2CejDgaVdG+gFQa+4DqDDQFsT0BGgK6/PPgEtoCWgJaAloCWgBbQEtAS0BLQEtICWgJaAloAW0IYgoCWgJaAloAW0BLQEtAS0tKcvABWC6dlqKEoAAAAASUVORK5CYII=">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACq0lEQVR42u3csQ6CMBSGUTYdfP9ndHFz18TdhCZQ7v17hm+m3B4XC2y3++MjpbQZgoCWgJaAloAW0BLQEtAS0BLQAloCWgJaAloCWkBLQEtAS0BLQAtoCWgJaAloCegrer7ev8wCaKAFNNBAC2igtR8z1EADLaCBBtoggAZa45ihBhpoAQ000AIaaI1jhhpooAU00EBrEmaogQZaQAMNtIAGWuOYoQYaaAENNNACGmiNY4YaaKAFNNBAC2igYX5DDTTQQAMNtICuihlqoIEW0EADLaCBhhlqoIEGGmigBTTQQGsGZqiBBlpAAw20gAYaZqiBBhpooIEW0GUxQw000AIaaKAFNNAwQw000EADDTTQhgA00CCDDTTEcAMNMdxAhyOGG+hIwIAvDHoVxKvj3iCGG2iI4QYaYMCBhhjuTNCAwd0eNEhwtwcNDNytQUMBeHvQNh7uCNA2GWygi27M7GsCDfSpm1BhHUADfdjAq64N6AVBd7mXlJkD3WCY1g501OCSIABdZHDpB0Ip9xd9sJJyxLrasXKXeygJ2tN/PeYA9J8heCY743nkJUF73cu7f0ADLaCBBlplQJsv0EALaKCBFtBAAw000EAL6AzUZgs00AIaaKB1MmhzBRpoAQ000AIaaKCBBhpoAZ2B2kyBBlpAAw20gj7KArSABhpooIEGWkADLaCBBlrnoTZLoIEW0EADrZNBmyPQQAtooIEW0EADDTTQQAtooAV0OdRmCDTQAtrDSUBr4mcMwAY6BjLUQMdBBhvoWMxgAx0HGWqgyx6WgA10O8z+twa6PegrfkD2CejDgaVdG+gFQa+4DqDDQFsT0BGgK6/PPgEtoCWgJaAloCWgBbQEtAS0BLQEtICWgJaAloAW0IYgoCWgJaAloAW0BLQEtAS0tKcvABWC6dlqKEoAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #07080c;
+  --ink: #e8edf4;
+  --muted: #9aa3b2;
+  --dim: #6e7786;
+  --glass: rgba(8, 10, 14, 0.78);
+  --line: rgba(255, 255, 255, 0.1);
+  --live: #8fd0ae;
+  --stale: #e0b15a;
+  --bad: #e08b7a;
+  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0, 0, 0, 0.32) 100%);
+}
+
+#sky, #pins {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#pins { z-index: 3; }
+
+.ac {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ac .icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: manipulation;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+}
+
+.ac .icon svg {
+  display: block;
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 22px;
+  height: 22px;
+  transform-origin: 50% 50%;
+}
+
+.card.flip {
+  left: auto;
+  right: 16px;
+}
+
+.card {
+  position: absolute;
+  left: 16px;
+  top: -18px;
+  pointer-events: auto;
+  touch-action: manipulation;
+  min-width: 128px;
+  max-width: min(320px, calc(100vw - 28px));
+  padding: 5px 8px 6px;
+  border-radius: 8px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--c, #c5ccd6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.cs {
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.ty, .rt, .meta {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.ty { color: #d5dbe4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt { color: var(--c, #c5ccd6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+
+.chip {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.chip.arr { color: #9fd7c2; }
+.chip.dep { color: #f0c48a; }
+.chip:empty { display: none; }
+
+.detail {
+  display: none;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.ac.open .detail,
+.ac:hover .detail { display: block; }
+
+.ac.open { z-index: 5; }
+.ac.open .card { background: rgba(8, 10, 14, 0.92); }
+
+.home-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: rgba(232, 237, 244, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+#hud, #legend, #compass, #tools, #hint, #credit {
+  position: fixed;
+  z-index: 4;
+}
+
+#hud {
+  top: 22px;
+  left: 22px;
+}
+
+#clock {
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+#count {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#live {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--dim);
+}
+
+#live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dim);
+  box-shadow: 0 0 0 0 rgba(143, 208, 174, 0.6);
+}
+
+#live.ok #live-dot {
+  background: var(--live);
+  animation: pulse 2.4s ease-out infinite;
+}
+#live.ok { color: var(--muted); }
+#live.stale #live-dot { background: var(--stale); }
+#live.bad #live-dot { background: var(--bad); }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(143, 208, 174, 0.45); }
+  100% { box-shadow: 0 0 0 8px rgba(143, 208, 174, 0); }
+}
+
+#legend {
+  top: 22px;
+  right: 22px;
+  width: min(280px, calc(100vw - 44px));
+  max-height: min(52vh, 560px);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 8px;
+  border-radius: 12px;
+  background: rgba(8, 10, 14, 0.62);
+  border: 1px solid var(--line);
+}
+
+#legend-toggle {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 2px 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: default;
+  touch-action: manipulation;
+}
+#legend-n:empty { display: none; }
+
+#legend-list {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  column-gap: 8px;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 6px;
+  cursor: pointer;
+  font: inherit;
+  touch-action: manipulation;
+}
+.row i {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.row b { font-weight: 560; letter-spacing: 0.03em; }
+.row > span { min-width: 0; }
+.row .l1, .row .l2 { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .l1 { font-size: 12px; }
+.row .ty { color: var(--muted); font-weight: 400; }
+.row .l2 { font-size: 11px; color: var(--c); }
+.row:hover, .row.on { background: rgba(255, 255, 255, 0.05); }
+.empty {
+  color: var(--dim);
+  font-size: 12px;
+  padding: 4px 6px 8px;
+}
+
+#compass {
+  left: 22px;
+  bottom: 28px;
+  width: 92px;
+  color: rgba(232, 237, 244, 0.82);
+  text-align: center;
+}
+
+.rose-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 6px;
+}
+
+.rose {
+  width: 84px;
+  height: 84px;
+  transform-origin: 50% 50%;
+}
+
+.lubber {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid rgba(232, 237, 244, 0.9);
+}
+
+#bearing-readout {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+#pitch-readout {
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+}
+
+#tools {
+  top: 18px;
+  right: 22px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#legend { top: 64px; }
+
+#reset, #full {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(8, 10, 14, 0.62);
+  color: var(--muted);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#full {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+#reset:hover, #full:hover { color: var(--ink); }
+
+#hint {
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(154, 163, 178, 0.7);
+}
+
+#credit {
+  right: 10px;
+  bottom: 6px;
+  margin: 0;
+  font-size: 10px;
+  color: rgba(154, 163, 178, 0.55);
+}
+#credit a { color: inherit; }
+
+.maplibregl-ctrl-attrib {
+  background: transparent !important;
+  font-size: 10px;
+}
+.maplibregl-ctrl-attrib a { color: rgba(200, 208, 220, 0.7) !important; }
+.maplibregl-ctrl-bottom-right { bottom: 18px; }
+.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right { display: none; }
+
+body.chrome-off #hud,
+body.chrome-off #legend,
+body.chrome-off #tools,
+body.chrome-off #hint { display: none; }
+
+body.narrow #legend-toggle {
+  cursor: pointer;
+}
+body.narrow #legend-toggle::after {
+  content: "▾";
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+body.narrow #legend.collapsed #legend-toggle::after {
+  content: "▸";
+}
+body.narrow #legend.collapsed #legend-list {
+  display: none;
+}
+body.narrow #hint,
+body.narrow #credit {
+  display: none;
+}
+body.narrow .card {
+  min-width: 0;
+  max-width: min(176px, 46vw);
+  padding: 4px 6px 5px;
+}
+body.narrow .cs { font-size: 12px; }
+body.narrow .ty,
+body.narrow .rt,
+body.narrow .meta { font-size: 11px; }
+
+@media (max-width: 720px) {
+  #hud {
+    top: calc(12px + env(safe-area-inset-top));
+    left: calc(12px + env(safe-area-inset-left));
+    max-width: calc(100vw - 158px);
+  }
+  #clock { font-size: 20px; }
+  #tools {
+    top: calc(10px + env(safe-area-inset-top));
+    right: calc(10px + env(safe-area-inset-right));
+  }
+  #compass {
+    left: calc(6px + env(safe-area-inset-left));
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    transform: scale(0.7);
+    transform-origin: left bottom;
+  }
+  #legend {
+    top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: auto;
+    right: calc(10px + env(safe-area-inset-right));
+    width: min(268px, calc(100vw - 108px));
+    max-height: min(38vh, 320px);
+  }
+}
+
+@media (max-height: 520px) {
+  #hud {
+    top: calc(8px + env(safe-area-inset-top));
+    left: calc(10px + env(safe-area-inset-left));
+    max-width: calc(100vw - 168px);
+  }
+  #clock { font-size: 18px; }
+  #count { margin-top: 2px; }
+  #live { margin-top: 1px; }
+  #tools {
+    top: calc(8px + env(safe-area-inset-top));
+    right: calc(8px + env(safe-area-inset-right));
+  }
+  #compass {
+    left: calc(4px + env(safe-area-inset-left));
+    bottom: calc(2px + env(safe-area-inset-bottom));
+    transform: scale(0.56);
+    transform-origin: left bottom;
+  }
+  #legend {
+    top: calc(48px + env(safe-area-inset-top));
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    left: auto;
+    right: calc(8px + env(safe-area-inset-right));
+    width: min(240px, 44vw);
+    max-height: none;
+  }
+  body.narrow #legend.collapsed {
+    bottom: auto;
+  }
+  body.narrow .card { max-width: min(168px, 34vw); }
+}
+
+body.narrow #legend.collapsed {
+  width: auto;
+  max-height: none;
+  padding: 0;
+}
+body.narrow #legend.collapsed #legend-toggle {
+  width: auto;
+  padding: 8px 12px;
+}
+
+</style>
+</head>
+<body>
+  <div id="map" role="application" aria-label="Live aircraft map"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="pins"></div>
+
+  <header id="hud">
+    <div id="clock">–:–:–</div>
+    <div id="count">Listening…</div>
+    <div id="live"><span id="live-dot"></span><span id="live-text">connecting</span></div>
+  </header>
+
+  <aside id="legend" aria-label="Aircraft in range">
+    <button type="button" id="legend-toggle" class="legend-title" aria-expanded="true" aria-controls="legend-list">
+      <span>In range<span id="legend-n"></span></span>
+    </button>
+    <div id="legend-list"></div>
+  </aside>
+
+  <div id="compass" aria-live="polite">
+    <div class="rose-wrap">
+      <svg class="rose" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"></circle>
+        <polygon points="50,8 54,24 50,20 46,24" fill="currentColor"></polygon>
+        <text x="50" y="38" text-anchor="middle" fill="currentColor" font-size="13" font-family="Outfit, sans-serif">N</text>
+        <text x="78" y="54" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.7" font-family="Outfit, sans-serif">E</text>
+        <text x="50" y="78" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.7" font-family="Outfit, sans-serif">S</text>
+        <text x="22" y="54" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.7" font-family="Outfit, sans-serif">W</text>
+      </svg>
+      <div class="lubber" aria-hidden="true"></div>
+    </div>
+    <div id="bearing-readout">160° SSE</div>
+    <div id="pitch-readout">pitch 55°</div>
+  </div>
+
+  <div id="tools">
+    <button id="reset" type="button">Reset view</button>
+    <button id="full" type="button" aria-label="Fullscreen" title="Fullscreen">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4"/>
+      </svg>
+    </button>
+  </div>
+
+  <p id="hint">H hides panels · F fullscreen</p>
+  <p id="credit">Positions <a href="https://adsb.lol/" target="_blank" rel="noreferrer">adsb.lol</a> · <a href="https://adsb.fi/" target="_blank" rel="noreferrer">adsb.fi</a> · routes <a href="https://www.adsbdb.com/" target="_blank" rel="noreferrer">adsbdb</a></p>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script>
+/* ICAO type designators to readable names.
+   Preferred names override OpenFlights (public domain) labels.
+   Feed descriptions are cleaned in aircraftTypeName when no preferred name exists. */
+(function (root) {
+  var TYPES = {
+    "A109": "AgustaWestland AW109",
+    "A124": "Antonov AN-124 Ruslan",
+    "A140": "Antonov AN-140",
+    "A148": "Antonov An-148",
+    "A158": "Antonov An-158",
+    "A19N": "Airbus A319neo",
+    "A20N": "Airbus A320neo",
+    "A21N": "Airbus A321neo",
+    "A225": "Antonov An-225 Mriya",
+    "A306": "Airbus A300-600",
+    "A30B": "Airbus A300",
+    "A310": "Airbus A310",
+    "A318": "Airbus A318",
+    "A319": "Airbus A319",
+    "A320": "Airbus A320",
+    "A321": "Airbus A321",
+    "A332": "Airbus A330-200",
+    "A333": "Airbus A330-300",
+    "A337": "Airbus A330-700 Beluga XL",
+    "A338": "Airbus A330-800neo",
+    "A339": "Airbus A330-900neo",
+    "A342": "Airbus A340-200",
+    "A343": "Airbus A340-300",
+    "A345": "Airbus A340-500",
+    "A346": "Airbus A340-600",
+    "A359": "Airbus A350-900",
+    "A35K": "Airbus A350-1000",
+    "A388": "Airbus A380-800",
+    "A3ST": "Airbus Beluga",
+    "A748": "Hawker Siddeley HS 748",
+    "AC68": "Gulfstream/Rockwell (Aero) Commander",
+    "AC90": "Gulfstream/Rockwell (Aero) Turbo Commander",
+    "AN12": "Antonov AN-12",
+    "AN24": "Antonov AN-24",
+    "AN26": "Antonov AN-26",
+    "AN28": "Antonov AN-28",
+    "AN30": "Antonov AN-30",
+    "AN32": "Antonov AN-32",
+    "AN72": "Antonov AN-72",
+    "AT43": "ATR 42-300",
+    "AT45": "ATR 42-500",
+    "AT46": "ATR 42-600",
+    "AT72": "ATR 72-200",
+    "AT75": "ATR 72-500",
+    "AT76": "ATR 72-600",
+    "ATP": "British Aerospace ATP",
+    "B06": "Bell 206",
+    "B190": "Beechcraft 1900",
+    "B212": "Bell 212",
+    "B350": "Beechcraft King Air 350",
+    "B37M": "Boeing 737 MAX 7",
+    "B38M": "Boeing 737 MAX 8",
+    "B39M": "Boeing 737 MAX 9",
+    "B3XM": "Boeing 737 MAX 10",
+    "B407": "Bell 407",
+    "B412": "Bell 412",
+    "B429": "Bell 429",
+    "B461": "BAe 146-100",
+    "B462": "BAe 146-200",
+    "B463": "BAe 146-300",
+    "B703": "Boeing 707",
+    "B712": "Boeing 717-200",
+    "B717": "Boeing 717-200",
+    "B720": "Boeing 720B",
+    "B721": "Boeing 727-100",
+    "B722": "Boeing 727-200",
+    "B732": "Boeing 737-200",
+    "B733": "Boeing 737-300",
+    "B734": "Boeing 737-400",
+    "B735": "Boeing 737-500",
+    "B736": "Boeing 737-600",
+    "B737": "Boeing 737-700",
+    "B738": "Boeing 737-800",
+    "B739": "Boeing 737-900",
+    "B741": "Boeing 747-100",
+    "B742": "Boeing 747-200",
+    "B743": "Boeing 747-300",
+    "B744": "Boeing 747-400",
+    "B748": "Boeing 747-8",
+    "B74D": "Boeing 747-400D",
+    "B74R": "Boeing 747SR",
+    "B74S": "Boeing 747SP",
+    "B752": "Boeing 757-200",
+    "B753": "Boeing 757-300",
+    "B762": "Boeing 767-200",
+    "B763": "Boeing 767-300",
+    "B764": "Boeing 767-400",
+    "B772": "Boeing 777-200",
+    "B773": "Boeing 777-300",
+    "B778": "Boeing 777-8",
+    "B779": "Boeing 777-9",
+    "B77L": "Boeing 777-200LR",
+    "B77W": "Boeing 777-300ER",
+    "B788": "Boeing 787-8",
+    "B789": "Boeing 787-9",
+    "B78X": "Boeing 787-10",
+    "BA11": "British Aerospace (BAC) One Eleven",
+    "BCS1": "Airbus A220-100",
+    "BCS3": "Airbus A220-300",
+    "BE20": "Beechcraft King Air 200",
+    "BE40": "Beechcraft Beechjet 400",
+    "BE55": "Beechcraft Baron / 55 Baron",
+    "BE58": "Beechcraft Baron",
+    "BELF": "Shorts SC-5 Belfast",
+    "BLCF": "Boeing 747 LCF Dreamlifter",
+    "BN2P": "Pilatus Britten-Norman BN-2A/B Islander",
+    "C130": "Lockheed C-130",
+    "C152": "Cessna 152",
+    "C172": "Cessna 172",
+    "C182": "Cessna 182",
+    "C208": "Cessna 208 Caravan",
+    "C210": "Cessna 210",
+    "C25A": "Cessna Citation CJ2",
+    "C25B": "Cessna Citation CJ3",
+    "C25C": "Cessna Citation CJ4",
+    "C30J": "Lockheed C-130J",
+    "C500": "Cessna Citation I",
+    "C510": "Cessna Citation Mustang",
+    "C550": "Cessna Citation II",
+    "C56X": "Cessna Citation Excel",
+    "C680": "Cessna Citation Sovereign",
+    "C68A": "Cessna Citation Latitude",
+    "C700": "Cessna Citation Longitude",
+    "C750": "Cessna Citation X",
+    "C919": "COMAC C-919",
+    "CL2T": "Bombardier 415",
+    "CL30": "Bombardier Challenger 300",
+    "CL35": "Bombardier Challenger 350",
+    "CL44": "Canadair CL-44",
+    "CL60": "Bombardier Challenger 604",
+    "CONC": "Concorde",
+    "CONI": "Lockheed L-1049 Super Constellation",
+    "CRJ1": "CRJ-100",
+    "CRJ2": "CRJ-200",
+    "CRJ7": "CRJ-700",
+    "CRJ9": "CRJ-900",
+    "CRJX": "CRJ-1000",
+    "D228": "Fairchild Dornier Do.228",
+    "D328": "Fairchild Dornier Do.328",
+    "DC10": "Douglas DC-10",
+    "DC3": "Douglas DC-3",
+    "DC6": "Douglas DC-6",
+    "DC85": "Douglas DC-8-50",
+    "DC86": "Douglas DC-8-62",
+    "DC87": "Douglas DC-8-72",
+    "DC91": "Douglas DC-9-10",
+    "DC92": "Douglas DC-9-20",
+    "DC93": "Douglas DC-9-30",
+    "DC94": "Douglas DC-9-40",
+    "DC95": "Douglas DC-9-50",
+    "DH2T": "De Havilland Canada DHC-2 Turbo-Beaver",
+    "DH8A": "Dash 8-100",
+    "DH8B": "Dash 8-200",
+    "DH8C": "Dash 8-300",
+    "DH8D": "Dash 8 Q400",
+    "DHC2": "De Havilland Canada DHC-2 Beaver",
+    "DHC3": "De Havilland Canada DHC-3 Otter",
+    "DHC4": "De Havilland Canada DHC-4 Caribou",
+    "DHC6": "De Havilland Canada DHC-6 Twin Otter",
+    "DHC7": "De Havilland Canada DHC-7 Dash 7",
+    "DOVE": "De Havilland DH.104 Dove",
+    "E110": "Embraer EMB 110 Bandeirante",
+    "E120": "Embraer EMB 120 Brasilia",
+    "E135": "Embraer E135",
+    "E145": "Embraer E145",
+    "E170": "Embraer E170",
+    "E175": "Embraer E175",
+    "E190": "Embraer E190",
+    "E195": "Embraer E195",
+    "E290": "Embraer E190-E2",
+    "E295": "Embraer E195-E2",
+    "E35L": "Embraer Legacy 600",
+    "E45X": "Embraer E145XR",
+    "E50P": "Embraer Phenom 100",
+    "E545": "Embraer Legacy 450",
+    "E55P": "Embraer Phenom 300",
+    "E75L": "Embraer E175",
+    "E75S": "Embraer E175",
+    "EC35": "Airbus H135",
+    "EC45": "Airbus H145",
+    "F100": "Fokker 100",
+    "F27": "Fokker F27 Friendship",
+    "F28": "Fokker F28 Fellowship",
+    "F2TH": "Dassault Falcon 2000",
+    "F50": "Fokker 50",
+    "F70": "Fokker 70",
+    "F900": "Dassault Falcon 900",
+    "FA50": "Dassault Falcon 50",
+    "FA7X": "Dassault Falcon 7X",
+    "G159": "Gulfstream Aerospace G-159 Gulfstream I",
+    "G280": "Gulfstream G280",
+    "GL5T": "Bombardier Global 5000",
+    "GLEX": "Bombardier Global Express",
+    "GLF4": "Gulfstream GIV",
+    "GLF5": "Gulfstream GV",
+    "GLF6": "Gulfstream G650",
+    "H25B": "British Aerospace 125 series / Hawker/Raytheon 700/800/800XP/850/900",
+    "H25C": "British Aerospace 125-1000 series / Hawker/Raytheon 1000",
+    "HERN": "De Havilland DH.114 Heron",
+    "I114": "Ilyushin IL114",
+    "IL18": "Ilyushin IL18",
+    "IL62": "Ilyushin IL62",
+    "IL76": "Ilyushin IL76",
+    "IL86": "Ilyushin IL86",
+    "IL96": "Ilyushin IL96",
+    "J328": "Fairchild Dornier 328JET",
+    "JS31": "British Aerospace Jetstream 31",
+    "JS32": "British Aerospace Jetstream 32",
+    "JS41": "British Aerospace Jetstream 41",
+    "K35R": "Boeing KC-135",
+    "L101": "Lockheed L-1011 Tristar",
+    "L188": "Lockheed L-188 Electra",
+    "LJ35": "Learjet 35",
+    "LJ60": "Learjet 60",
+    "MD11": "McDonnell Douglas MD-11",
+    "MD81": "McDonnell Douglas MD-81",
+    "MD82": "McDonnell Douglas MD-82",
+    "MD83": "McDonnell Douglas MD-83",
+    "MD87": "McDonnell Douglas MD-87",
+    "MD88": "McDonnell Douglas MD-88",
+    "MD90": "McDonnell Douglas MD-90",
+    "N262": "Aerospatiale (Nord) 262",
+    "P28A": "Piper Cherokee",
+    "P28B": "Piper PA-28 (above 200 hp)",
+    "P46T": "Piper M600",
+    "P68": "Partenavia P.68",
+    "PA28": "Piper Cherokee",
+    "PA31": "Piper PA-31 Navajo",
+    "PA32": "Piper Saratoga",
+    "PA34": "Piper Seneca",
+    "PA44": "Piper PA-44 Seminole",
+    "PA46": "Piper Malibu",
+    "PC12": "Pilatus PC-12",
+    "PC24": "Pilatus PC-24",
+    "PC6T": "Pilatus PC-6 Turbo Porter",
+    "R44": "Robinson R44",
+    "R66": "Robinson R66",
+    "RJ1H": "Avro RJ100",
+    "RJ70": "Avro RJ70",
+    "RJ85": "Avro RJ85",
+    "S210": "Aerospatiale (Sud Aviation) Se.210 Caravelle",
+    "S58T": "Sikorsky S-58T",
+    "S601": "Aerospatiale SN.601 Corvette",
+    "S61": "Sikorsky S-61",
+    "S76": "Sikorsky S-76",
+    "S92": "Sikorsky S-92",
+    "SB20": "Saab 2000",
+    "SC7": "Shorts SC-7 Skyvan",
+    "SF34": "Saab SF340A/B",
+    "SF50": "Cirrus Vision Jet",
+    "SH33": "Shorts SD.330",
+    "SH36": "Shorts SD.360",
+    "SR20": "Cirrus SR20",
+    "SR22": "Cirrus SR22",
+    "SU95": "Sukhoi Superjet 100-95",
+    "T134": "Tupolev Tu-134",
+    "T144": "Tupolev Tu-144",
+    "T154": "Tupolev Tu-154",
+    "T204": "Tupolev Tu-204",
+    "TRIS": "Pilatus Britten-Norman BN-2A Mk III Trislander",
+    "Y12": "Harbin Yunshuji Y12",
+    "YK40": "Yakovlev Yak-40",
+    "YK42": "Yakovlev Yak-42",
+    "YS11": "NAMC YS-11",
+    "\\N": "Airbus A330",
+  };
+  function prettyDesc(desc) {
+    if (!desc) return '';
+    var s = String(desc).trim().replace(/\s+/g, ' ');
+    var crj = s.match(/CRJ-?\d{3,4}/i);
+    if (crj) {
+      var n = crj[0].toUpperCase().replace(/^CRJ-?/, '');
+      return 'CRJ-' + n;
+    }
+    s = s.replace(/\bAIRBUS\s+A-(\d{3})\s*(neo)?/i, function (_, num, neo) {
+      return 'Airbus A' + num + (neo ? 'neo' : '');
+    });
+    var makers = [
+      [/^AIRBUS\b/i, 'Airbus'],
+      [/^BOEING\b/i, 'Boeing'],
+      [/^EMBRAER\b/i, 'Embraer'],
+      [/^BOMBARDIER\b/i, 'Bombardier'],
+      [/^CANADAIR\b/i, 'Canadair'],
+      [/^MCDONNELL DOUGLAS\b/i, 'McDonnell Douglas'],
+      [/^DE HAVILLAND\b/i, 'De Havilland'],
+      [/^GULFSTREAM\b/i, 'Gulfstream'],
+      [/^DASSAULT\b/i, 'Dassault'],
+      [/^CESSNA\b/i, 'Cessna'],
+      [/^CIRRUS\b/i, 'Cirrus'],
+      [/^BEECHCRAFT\b/i, 'Beechcraft'],
+      [/^BEECH\b/i, 'Beechcraft'],
+      [/^PIPER\b/i, 'Piper'],
+      [/^DIAMOND\b/i, 'Diamond'],
+      [/^PILATUS\b/i, 'Pilatus'],
+      [/^LOCKHEED\b/i, 'Lockheed'],
+      [/^SIKORSKY\b/i, 'Sikorsky'],
+      [/^ROBINSON\b/i, 'Robinson'],
+      [/^BELL\b/i, 'Bell'],
+      [/^MOONEY\b/i, 'Mooney'],
+      [/^TEXTRON\b/i, 'Textron']
+    ];
+    for (var i = 0; i < makers.length; i++) {
+      if (makers[i][0].test(s)) { s = s.replace(makers[i][0], makers[i][1]); break; }
+    }
+    if (!/[a-z]/.test(s)) {
+      s = s.toLowerCase().replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); });
+    }
+    return s;
+  }
+  function aircraftTypeName(code, desc) {
+    var c = (code || '').toUpperCase();
+    if (c && TYPES[c]) return TYPES[c];
+    var pretty = prettyDesc(desc);
+    if (pretty) return pretty;
+    return c || 'Aircraft';
+  }
+  root.aircraftTypeName = aircraftTypeName;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Pinestraw Sky — live aircraft over the house, pitched and turned toward 160°. */
+(function () {
+  const STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
+  const FT_TO_M = 0.3048;
+  const POLL_MS = 6000;
+  const MAX_POLL_MS = 60000;
+  const REMOVE_MS = 90000;
+  const EXTRAP_MAX_S = 22;
+  const TRAIL_EVERY_MS = 1000;
+  const TRAIL_MAX = 400;
+  const ROUTE_TTL_MS = 3 * 60 * 60 * 1000;
+  const ROUTE_MISS_MS = 20 * 60 * 1000;
+  const ROUTE_STORE = "pinestraw-sky-routes-v1";
+
+  const q = new URLSearchParams(location.search);
+  const cfg = {
+    lat: param(q, "lat", 35.197, -90, 90),
+    lon: param(q, "lon", -80.991, -180, 180),
+    radius: param(q, "radius", 18, 1, 250),
+    zoom: param(q, "zoom", 11.5, 3, 18),
+    bearing: normDeg(param(q, "bearing", 160, -3600, 3600)),
+    pitch: param(q, "pitch", 55, 0, 75),
+    fov: param(q, "fov", 64, 20, 120),
+    ui: q.get("ui") !== "0",
+  };
+
+  const hud = document.getElementById("hud");
+  const clockEl = document.getElementById("clock");
+  const countEl = document.getElementById("count");
+  const liveEl = document.getElementById("live");
+  const liveText = document.getElementById("live-text");
+  const legend = document.getElementById("legend");
+  const legendList = document.getElementById("legend-list");
+  const legendToggle = document.getElementById("legend-toggle");
+  const legendCount = document.getElementById("legend-n");
+  const narrowQuery = window.matchMedia("(max-width: 720px), (max-height: 520px)");
+  let legendTouched = false;
+  let planeTap = null;
+  let swallowClick = false;
+
+  function syncLegend() {
+    const narrow = narrowQuery.matches;
+    document.body.classList.toggle("narrow", narrow);
+    if (!narrow) legend.classList.remove("collapsed");
+    else if (!legendTouched) legend.classList.add("collapsed");
+    legendToggle.setAttribute("aria-expanded", legend.classList.contains("collapsed") ? "false" : "true");
+  }
+
+  legendToggle.addEventListener("click", () => {
+    if (!narrowQuery.matches) return;
+    legendTouched = true;
+    legend.classList.toggle("collapsed");
+    syncLegend();
+  });
+  if (typeof narrowQuery.addEventListener === "function") {
+    narrowQuery.addEventListener("change", () => {
+      legendTouched = false;
+      syncLegend();
+    });
+  }
+  syncLegend();
+
+  document.addEventListener("pointerup", (event) => {
+    if (!planeTap || event.pointerId !== planeTap.id) return;
+    const start = planeTap;
+    planeTap = null;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (dx * dx + dy * dy > 28 * 28) return;
+    if (Date.now() - start.t > 800) return;
+    swallowClick = true;
+    window.setTimeout(() => { swallowClick = false; }, 400);
+    event.preventDefault();
+    event.stopPropagation();
+    setSelected(selected === start.hex ? null : start.hex);
+  }, true);
+  document.addEventListener("pointercancel", (event) => {
+    if (planeTap && event.pointerId === planeTap.id) planeTap = null;
+  }, true);
+  document.addEventListener("click", (event) => {
+    if (!swallowClick) return;
+    swallowClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  function armPlaneTap(event, hex) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    planeTap = { hex, x: event.clientX, y: event.clientY, id: event.pointerId, t: Date.now() };
+    event.stopPropagation();
+  }
+  const rose = document.querySelector(".rose");
+  const bearingReadout = document.getElementById("bearing-readout");
+  const pitchReadout = document.getElementById("pitch-readout");
+  const sky = document.getElementById("sky");
+  const pins = document.getElementById("pins");
+  const ctx = sky.getContext("2d");
+
+  if (!cfg.ui) document.body.classList.add("chrome-off");
+
+  const aircraft = new Map();
+  const routes = new Map();
+  let selected = null;
+  let pollTimer = 0;
+  let pollGap = POLL_MS;
+  let lastOk = 0;
+  let lastError = "";
+  let sourceName = "";
+  let staleFeed = false;
+  let raf = 0;
+  let lastFrame = 0;
+  let lastTrackSync = 0;
+  let viewLocked = true;
+  let wakeLock = null;
+  let legendSig = "";
+  let saveTimer = 0;
+  const routeQueue = [];
+  let routeActive = 0;
+  const homeLabel = document.createElement("div");
+  homeLabel.className = "home-label";
+  homeLabel.textContent = "home";
+  pins.appendChild(homeLabel);
+
+  loadRoutes();
+
+  if (typeof maplibregl === "undefined") {
+    countEl.textContent = "Map library failed to load.";
+    return;
+  }
+
+  const map = new maplibregl.Map({
+    container: "map",
+    style: STYLE,
+    center: [cfg.lon, cfg.lat],
+    zoom: cfg.zoom,
+    bearing: cfg.bearing,
+    pitch: cfg.pitch,
+    maxPitch: 75,
+    minZoom: 3,
+    maxZoom: 18,
+    attributionControl: true,
+    antialias: true,
+    fadeDuration: 180,
+    maxTileCacheSize: 40,
+    renderWorldCopies: false,
+  });
+  if (typeof map.setVerticalFieldOfView === "function") map.setVerticalFieldOfView(cfg.fov);
+
+  map.on("load", () => {
+    applyView(false);
+    addSky();
+    addHomeDot();
+    addTracks();
+    resizeOverlay();
+    startLoop();
+    poll();
+    requestWake();
+  });
+
+  map.on("movestart", (event) => {
+    if (event.originalEvent) viewLocked = false;
+  });
+
+  map.on("error", (event) => {
+    const status = event && event.error && event.error.status;
+    if (status && status !== 404) lastError = "map tiles";
+  });
+
+  window.addEventListener("resize", () => {
+    map.resize();
+    resizeOverlay();
+    if (viewLocked) applyView(false);
+  });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    viewLocked = true;
+    applyView(true);
+  });
+  document.getElementById("full").addEventListener("click", toggleFullscreen);
+  document.addEventListener("keydown", onKey);
+  map.on("click", () => setSelected(null));
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      startLoop();
+      requestWake();
+    } else if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  });
+
+  setInterval(tickClock, 1000);
+  tickClock();
+
+  function param(params, name, fallback, min, max) {
+    if (!params.has(name)) return fallback;
+    const value = Number(params.get(name));
+    if (!Number.isFinite(value)) return fallback;
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function normDeg(value) {
+    return ((value % 360) + 360) % 360;
+  }
+
+  function applyView(animate) {
+    const height = map.getContainer().clientHeight || window.innerHeight;
+    const options = {
+      center: [cfg.lon, cfg.lat],
+      zoom: cfg.zoom,
+      bearing: cfg.bearing,
+      pitch: cfg.pitch,
+      padding: { top: Math.round(height * 0.58), bottom: 0, left: 0, right: 0 },
+    };
+    if (animate) map.easeTo({ ...options, duration: 900, essential: true });
+    else map.jumpTo(options);
+  }
+
+  function addSky() {
+    if (map.getLayer("horizon-sky")) return;
+    try {
+      map.addLayer({
+        id: "horizon-sky",
+        type: "sky",
+        paint: {
+          "sky-type": "gradient",
+          "sky-gradient-center": [0, 0],
+          "sky-gradient-radius": 90,
+          "sky-gradient": [
+            "interpolate",
+            ["linear"],
+            ["sky-radial-progress"],
+            0.55,
+            "rgba(7,8,12,0)",
+            0.82,
+            "#0c1018",
+            1,
+            "#141b28",
+          ],
+        },
+      });
+    } catch (err) {
+      console.warn(err);
+    }
+  }
+
+  function addTracks() {
+    map.addSource("tracks", {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: [] },
+    });
+    const layout = () => ({ "line-cap": "round", "line-join": "round" });
+    map.addLayer({
+      id: "tracks-glow",
+      type: "line",
+      source: "tracks",
+      layout: layout(),
+      paint: {
+        "line-color": ["get", "color"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 5, 12, 9, 15, 14],
+        "line-opacity": 0.35,
+        "line-blur": 1.2,
+      },
+    });
+    map.addLayer({
+      id: "tracks",
+      type: "line",
+      source: "tracks",
+      layout: layout(),
+      paint: {
+        "line-color": ["get", "color"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.2, 12, 3.6, 15, 5],
+        "line-opacity": 0.95,
+      },
+    });
+  }
+
+  function syncTracks() {
+    const source = map.getSource("tracks");
+    if (!source) return;
+      const features = [];
+    for (const ac of aircraft.values()) {
+      const coordinates = ac.trail.map((point) => [point.lon, point.lat]);
+      if (ac.render) {
+        const tip = [ac.render.lon, ac.render.lat];
+        const last = coordinates[coordinates.length - 1];
+        if (!last || Math.hypot(last[0] - tip[0], last[1] - tip[1]) > 1e-6) coordinates.push(tip);
+      }
+      if (coordinates.length < 2) continue;
+      features.push({
+        type: "Feature",
+        properties: { color: ac.color },
+        geometry: { type: "LineString", coordinates },
+      });
+    }
+    source.setData({ type: "FeatureCollection", features });
+  }
+
+  function addHomeDot() {
+    map.addSource("home", {
+      type: "geojson",
+      data: {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [cfg.lon, cfg.lat] },
+        properties: {},
+      },
+    });
+    map.addLayer({
+      id: "home-glow",
+      type: "circle",
+      source: "home",
+      paint: {
+        "circle-radius": 16,
+        "circle-color": "#d7e0ec",
+        "circle-opacity": 0.14,
+        "circle-blur": 0.75,
+      },
+    });
+    map.addLayer({
+      id: "home-dot",
+      type: "circle",
+      source: "home",
+      paint: {
+        "circle-radius": 3.4,
+        "circle-color": "#f3f6fb",
+        "circle-opacity": 0.9,
+        "circle-stroke-width": 1,
+        "circle-stroke-color": "#141820",
+      },
+    });
+  }
+
+  function resizeOverlay() {
+    const width = map.getContainer().clientWidth;
+    const height = map.getContainer().clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sky.width = Math.max(1, Math.round(width * dpr));
+    sky.height = Math.max(1, Math.round(height * dpr));
+    sky.style.width = width + "px";
+    sky.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function startLoop() {
+    if (raf || document.visibilityState === "hidden") return;
+    lastFrame = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    const samples = [];
+    for (const ac of aircraft.values()) {
+      stepHeading(ac, dt);
+      const sample = sampleAircraft(ac, Date.now());
+      ac.render = sample;
+      rememberTrail(ac, sample, Date.now());
+      samples.push({ ac, sample });
+    }
+    drawSky(samples);
+    placePins(samples);
+    placeHome();
+    updateCompass();
+    if (now - lastTrackSync > 250) {
+      lastTrackSync = now;
+      syncTracks();
+    }
+  }
+
+  function project(lng, lat, altMeters) {
+    let ground;
+    try {
+      ground = map.project([lng, lat]);
+    } catch {
+      return null;
+    }
+    if (!ground) return null;
+    let lift = 0;
+    const meters = altMeters || 0;
+    if (meters > 0) {
+      const ppm = map.transform.pixelsPerMeter || 0;
+      const pitch = (map.getPitch() * Math.PI) / 180;
+      lift = Math.min(220, meters * ppm * Math.sin(pitch));
+    }
+    return { x: ground.x, y: ground.y - lift };
+  }
+
+  function drawSky(samples) {
+    const width = pins.clientWidth;
+    const height = pins.clientHeight;
+    ctx.clearRect(0, 0, width, height);
+    for (const { ac, sample } of samples) {
+      const color = ac.color;
+      const pts = [];
+      const recentTrail = ac.trail.slice(-24);
+      for (const point of recentTrail) {
+        const projected = project(point.lon, point.lat, feetToMeters(point.alt));
+        if (!projected) {
+          if (pts.length) pts.push(null);
+          continue;
+        }
+        pts.push(projected);
+      }
+      strokeTrail(pts, color, 7, 0.22);
+      strokeTrail(pts, color, 2.4, 0.85);
+      const recent = [];
+      const start = Math.max(0, ac.trail.length - 8);
+      for (let i = start; i < ac.trail.length; i++) {
+        const point = ac.trail[i];
+        const projected = project(point.lon, point.lat, feetToMeters(point.alt));
+        if (projected) recent.push(projected);
+      }
+      strokeTrail(recent, color, 2.6, 0.95);
+
+      const skyPoint = project(sample.lon, sample.lat, feetToMeters(sample.alt));
+      const ground = project(sample.lon, sample.lat, 0);
+      if (skyPoint && ground && Math.hypot(skyPoint.x - ground.x, skyPoint.y - ground.y) > 4) {
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ground.x, ground.y);
+        ctx.lineTo(skyPoint.x, skyPoint.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  function strokeTrail(pts, color, width, alpha) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    let open = false;
+    for (const point of pts) {
+      if (!point) {
+        open = false;
+        continue;
+      }
+      if (!open) {
+        ctx.moveTo(point.x, point.y);
+        open = true;
+      } else ctx.lineTo(point.x, point.y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function placePins(samples) {
+    const placed = [];
+    const narrow = document.body.classList.contains("narrow");
+    const viewW = pins.clientWidth;
+    const viewH = pins.clientHeight;
+    const edge = 8;
+    const topLimit = narrow ? 74 : 10;
+    const bottomLimit = viewH - (narrow ? 70 : 14);
+    const pinsBox = pins.getBoundingClientRect();
+    const obstacles = [];
+    const obstacleEls = [document.getElementById("hud"), document.getElementById("tools"), document.getElementById("compass")];
+    if (narrow && !legend.classList.contains("collapsed")) obstacleEls.push(legend);
+    for (const el of obstacleEls) {
+      if (!el || getComputedStyle(el).display === "none") continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) continue;
+      obstacles.push({
+        left: rect.left - pinsBox.left - 6,
+        top: rect.top - pinsBox.top - 6,
+        right: rect.right - pinsBox.left + 6,
+        bottom: rect.bottom - pinsBox.top + 6,
+      });
+    }
+    const ordered = samples.slice().sort((a, b) => (a.ac.hex === selected ? -1 : b.ac.hex === selected ? 1 : 0));
+    for (const { ac, sample } of ordered) {
+      const skyPoint = project(sample.lon, sample.lat, feetToMeters(sample.alt));
+      if (!skyPoint || skyPoint.x < -80 || skyPoint.y < -80 || skyPoint.x > viewW + 80 || skyPoint.y > viewH + 80) {
+        ac.el.style.display = "none";
+        continue;
+      }
+      const boxKey = (ac.sig || "") + (ac.hex === selected ? ":open" : "");
+      if (ac.boxKey !== boxKey || !ac.boxW) {
+        ac.boxW = ac.card.offsetWidth || (narrow ? 148 : 180);
+        ac.boxH = ac.card.offsetHeight || 54;
+        ac.boxKey = boxKey;
+      }
+      const cardW = Math.min(ac.boxW, narrow ? Math.min(176, viewW * 0.46) : 320);
+      const cardH = ac.boxH;
+      const step = Math.max(36, Math.round(cardH * 0.55));
+      const shifts = [0];
+      for (let i = 1; i <= 5; i++) shifts.push(i * step, -i * step);
+      let best = null;
+      let bestScore = Infinity;
+      for (const flip of [false, true]) {
+        for (const shift of shifts) {
+          let left = flip ? skyPoint.x - 16 - cardW : skyPoint.x + 16;
+          let top = skyPoint.y + shift - 18;
+          let nudgeX = 0;
+          let nudgeY = 0;
+          if (left < edge) nudgeX = edge - left;
+          if (left + nudgeX + cardW > viewW - edge) nudgeX -= left + nudgeX + cardW - (viewW - edge);
+          if (left + nudgeX < edge) nudgeX = edge - left;
+          if (top < topLimit) nudgeY = topLimit - top;
+          if (top + nudgeY + cardH > bottomLimit) nudgeY -= top + nudgeY + cardH - bottomLimit;
+          if (top + nudgeY < topLimit) nudgeY = topLimit - top;
+          const rect = {
+            left: left + nudgeX,
+            top: top + nudgeY,
+            right: left + nudgeX + cardW,
+            bottom: top + nudgeY + cardH,
+          };
+          let score = Math.abs(nudgeX) * 1.4 + Math.abs(nudgeY) + Math.abs(shift) * 0.35;
+          for (const other of placed.concat(obstacles)) {
+            const ox = Math.min(rect.right, other.right) - Math.max(rect.left, other.left);
+            const oy = Math.min(rect.bottom, other.bottom) - Math.max(rect.top, other.top);
+            if (ox > 2 && oy > 2) score += 900 + ox * oy * 0.08;
+          }
+          if (score < bestScore) {
+            bestScore = score;
+            best = { flip, shift, nudgeX, nudgeY };
+          }
+        }
+      }
+      const nudgeX = best ? best.nudgeX : 0;
+      const shift = best ? best.shift + best.nudgeY : 0;
+      const flip = best ? best.flip : false;
+      const left = (flip ? skyPoint.x - 16 - cardW : skyPoint.x + 16) + nudgeX;
+      const top = skyPoint.y + shift - 18;
+      placed.push({ left, top, right: left + cardW, bottom: top + cardH });
+      ac.card.classList.toggle("flip", flip);
+      const age = Date.now() - ac.lastSeen;
+      const fade = age < 20000 ? 1 : Math.max(0.28, 1 - (age - 20000) / 70000);
+      ac.el.style.display = "";
+      ac.el.style.opacity = String(fade);
+      ac.el.style.transform = `translate(${skyPoint.x}px, ${skyPoint.y}px)`;
+      ac.card.style.transform = `translate(${nudgeX}px, ${shift}px)`;
+      const rot = normDeg((ac.displayTrack ?? ac.track ?? 0) - map.getBearing());
+      ac.svg.style.transform = `rotate(${rot}deg)`;
+      paintCard(ac, sample);
+    }
+  }
+
+  function placeHome() {
+    const point = project(cfg.lon, cfg.lat, 0);
+    if (!point) {
+      homeLabel.style.display = "none";
+      return;
+    }
+    homeLabel.style.display = "";
+    homeLabel.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, 8px)`;
+  }
+
+  function paintCard(ac, sample) {
+    const route = routes.get(ac.callsign);
+    const typeName = aircraftTypeName(ac.type, ac.desc);
+    const routeLine = routeText(ac, route);
+    const role = routeRole(route);
+    const altLine = formatAlt(sample.alt, ac.onGround);
+    const sig = [ac.callsign, typeName, routeLine, role, altLine, ac.reg, ac.operator, Math.round((sample.gs || 0) / 10)].join("|");
+    if (ac.sig === sig && !ac.openDirty) return;
+    ac.sig = sig;
+    ac.el.querySelector(".cs").textContent = ac.callsign || ac.reg || ac.hex.toUpperCase();
+    ac.el.querySelector(".ty").textContent = typeName;
+    const routeEl = ac.el.querySelector(".rt");
+    routeEl.textContent = routeLine;
+    routeEl.style.display = routeLine ? "" : "none";
+    ac.el.querySelector(".alt").textContent = altLine;
+    const chip = ac.el.querySelector(".chip");
+    chip.textContent = role === "arriving" ? "ARR" : role === "departing" ? "DEP" : "";
+    chip.className = "chip" + (role === "arriving" ? " arr" : role === "departing" ? " dep" : "");
+    ac.el.querySelector(".detail").textContent = detailText(ac, sample, route);
+  }
+
+  function detailText(ac, sample, route) {
+    const lines = [];
+    if (ac.reg) lines.push(ac.reg + (ac.operator ? " · " + titleCaseOperator(ac.operator) : ""));
+    const speed = ac.gs == null ? "speed —" : Math.round(sample.gs) + " kt";
+    const climb = ac.vrate == null ? "" : " · " + formatVrate(ac.vrate);
+    lines.push(speed + climb);
+    if (route && !route.unknown && route.origin && route.dest) {
+      lines.push((route.origin.name || route.origin.city) + " → " + (route.dest.name || route.dest.city));
+    }
+    const tail = [];
+    if (ac.squawk) tail.push("squawk " + ac.squawk);
+    tail.push(ac.hex.toUpperCase());
+    lines.push(tail.join(" · "));
+    return lines.join("\n");
+  }
+
+  function updateCompass() {
+    const bearing = normDeg(map.getBearing());
+    rose.style.transform = `rotate(${-bearing}deg)`;
+    bearingReadout.textContent = Math.round(bearing) + "° " + cardinal(bearing);
+    pitchReadout.textContent = "pitch " + Math.round(map.getPitch()) + "°";
+  }
+
+  function tickClock() {
+    const now = new Date();
+    clockEl.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+    const shown = [...aircraft.values()].filter(visibleAircraft);
+    countEl.textContent = shown.length === 1 ? "1 aircraft" : shown.length + " aircraft";
+    const ready = shown.some((ac) => {
+      const route = routes.get(ac.callsign);
+      return ac.trail.length >= 2 && route && !route.unknown && routeText(ac, route).includes("→");
+    });
+    document.body.dataset.ready = ready ? "1" : "0";
+    document.body.dataset.count = String(shown.length);
+    const age = lastOk ? Date.now() - lastOk : Infinity;
+    liveEl.classList.remove("ok", "stale", "bad");
+    if (lastOk && age < 14000 && !staleFeed) {
+      liveEl.classList.add("ok");
+      liveText.textContent = "live · " + (sourceName || "adsb");
+    } else if (lastOk) {
+      liveEl.classList.add("stale");
+      liveText.textContent = "held · " + Math.max(1, Math.round(age / 1000)) + "s";
+    } else if (lastError) {
+      liveEl.classList.add("bad");
+      liveText.textContent = lastError;
+    } else {
+      liveText.textContent = "connecting";
+    }
+    renderLegend(shown);
+    syncTracks();
+  }
+
+  function renderLegend(shown) {
+    const rows = shown
+      .map((ac) => ({ ac, sample: sampleAircraft(ac, Date.now()) }))
+      .sort((a, b) => distanceNm(a.sample.lat, a.sample.lon) - distanceNm(b.sample.lat, b.sample.lon));
+    const sig = rows.map(({ ac, sample }) => ac.hex + ":" + Math.round(sample.alt / 100) + ":" + (routes.get(ac.callsign) ? "1" : "0") + ":" + (selected === ac.hex ? "s" : "")).join(",");
+    if (legendCount) legendCount.textContent = rows.length ? " · " + rows.length : "";
+    if (sig === legendSig) return;
+    legendSig = sig;
+    legendList.replaceChildren();
+    if (!rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = lastOk ? "No airborne aircraft in range" : "Waiting for the feed…";
+      legendList.appendChild(empty);
+      return;
+    }
+    for (const { ac, sample } of rows) {
+      const route = routes.get(ac.callsign);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "row" + (selected === ac.hex ? " on" : "");
+      button.style.setProperty("--c", ac.color);
+      const typeName = aircraftTypeName(ac.type, ac.desc);
+      const routeLine = routeText(ac, route);
+      const role = routeRole(route);
+      const roleLabel = role === "arriving" ? " · ARR" : role === "departing" ? " · DEP" : "";
+      button.innerHTML =
+        "<i></i><span><span class='l1'><b></b> <span class='ty'></span></span><span class='l2'></span></span>";
+      button.querySelector("b").textContent = ac.callsign || ac.reg || ac.hex.toUpperCase();
+      button.querySelector(".ty").textContent = typeName;
+      button.querySelector(".l2").textContent = (routeLine || typeName) + " · " + formatAlt(sample.alt, ac.onGround) + roleLabel;
+      if (!routeLine) button.querySelector(".l2").textContent = formatAlt(sample.alt, ac.onGround) + " · " + Math.round(sample.gs || 0) + " kt";
+      button.addEventListener("click", () => setSelected(selected === ac.hex ? null : ac.hex));
+      legendList.appendChild(button);
+    }
+  }
+
+  function setSelected(hex) {
+    selected = hex;
+    legendSig = "";
+    for (const ac of aircraft.values()) ac.el.classList.toggle("open", ac.hex === hex);
+  }
+
+  function normalizeRaw(a) {
+    if (!a || typeof a.lat !== "number" || typeof a.lon !== "number" || !a.hex) return null;
+    if (a.callsign !== undefined && a.alt_baro === undefined && a.flight === undefined) return a;
+    const altBaro = a.alt_baro;
+    const onGround = altBaro === "ground";
+    const alt = typeof altBaro === "number" ? altBaro : num(a.alt_geom);
+    const geom = num(a.alt_geom) ?? alt ?? 0;
+    return {
+      hex: String(a.hex).toLowerCase(),
+      callsign: String(a.flight || a.callsign || "").trim(),
+      reg: a.r || a.reg || "",
+      type: a.t || a.type || "",
+      desc: a.desc || "",
+      operator: a.ownOp || a.operator || "",
+      lat: a.lat,
+      lon: a.lon,
+      alt,
+      geom,
+      onGround,
+      gs: num(a.gs),
+      track: num(a.track) ?? num(a.nav_heading),
+      vrate: num(a.baro_rate) ?? num(a.vrate),
+      squawk: a.squawk || "",
+      category: a.category || "",
+      seenPos: num(a.seen_pos) ?? num(a.seenPos) ?? 0,
+    };
+  }
+
+  async function fetchJson(url, ms) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function packFeed(source, list) {
+    const aircraftList = [];
+    for (const item of list || []) {
+      const row = normalizeRaw(item);
+      if (row) aircraftList.push(row);
+    }
+    return { ok: true, source, fetchedAt: Date.now(), stale: false, aircraft: aircraftList };
+  }
+
+  async function loadSnapshot() {
+    const lat = cfg.lat;
+    const lon = cfg.lon;
+    const radius = cfg.radius;
+    const direct = [
+      ["adsb.fi", "https://opendata.adsb.fi/api/v2/lat/" + lat + "/lon/" + lon + "/dist/" + radius],
+      ["adsb.lol", "https://api.adsb.lol/v2/point/" + lat + "/" + lon + "/" + radius],
+      ["airplanes.live", "https://api.airplanes.live/v2/point/" + lat + "/" + lon + "/" + radius],
+    ];
+    for (let i = 0; i < direct.length; i++) {
+      try {
+        const body = await fetchJson(direct[i][1], 8000);
+        const list = body.aircraft || body.ac;
+        if (Array.isArray(list)) return packFeed(direct[i][0], list);
+      } catch {
+        /* these feeds omit CORS, so the browser rejects them */
+      }
+    }
+    // adsb.lol does not send CORS. This public relay fetches it and does.
+    try {
+      const relay = "https://skytraceapp.skytracewebapp.workers.dev/v2/point/" + lat + "/" + lon + "/" + radius;
+      const body = await fetchJson(relay, 12000);
+      const list = body.ac || body.aircraft;
+      if (Array.isArray(list)) return packFeed("adsb.lol", list);
+    } catch {
+      /* relay down */
+    }
+    if (location.protocol !== "file:") {
+      try {
+        const body = await fetchJson("/api/aircraft?lat=" + lat + "&lon=" + lon + "&radius=" + radius, 8000);
+        if (body && body.ok && Array.isArray(body.aircraft)) return body;
+      } catch {
+        /* optional local server */
+      }
+    }
+    throw new Error("no feed");
+  }
+
+  async function poll() {
+    try {
+      const body = await loadSnapshot();
+      ingest(body);
+      pollGap = POLL_MS;
+      lastOk = body.fetchedAt || Date.now();
+      lastError = "";
+      sourceName = body.source || "";
+      staleFeed = !!body.stale;
+    } catch (err) {
+      lastError = err.name === "AbortError" ? "timed out" : "reconnecting";
+      pollGap = Math.min(MAX_POLL_MS, Math.round(pollGap * 1.8));
+    } finally {
+      pollTimer = window.setTimeout(poll, pollGap);
+    }
+  }
+
+  function ingest(body) {
+    const now = Date.now();
+    const present = new Set();
+    for (const raw of body.aircraft || []) {
+      if (!raw.hex || raw.lat == null || raw.lon == null) continue;
+      if (typeof raw.category === "string" && raw.category.startsWith("C")) continue;
+      const gs = num(raw.gs);
+      if (raw.onGround && !(gs > 30)) continue;
+      present.add(raw.hex);
+      let ac = aircraft.get(raw.hex);
+      if (!ac) {
+        ac = createAircraft(raw);
+        aircraft.set(raw.hex, ac);
+      }
+      applyFix(ac, raw, now);
+      if (!ac.seeded && Array.isArray(raw.trail) && raw.trail.length) {
+        const older = raw.trail.map((point) => ({
+          lat: point[0],
+          lon: point[1],
+          alt: point[2],
+          t: point[3],
+        }));
+        const newest = older[older.length - 1].t;
+        const local = ac.trail.filter((point) => point.t > newest + 400);
+        ac.trail = older.concat(local);
+        ac.seeded = true;
+        ac.lastTrailT = ac.trail[ac.trail.length - 1].t;
+      }
+      queueRoute(ac.callsign);
+    }
+    for (const [hex, ac] of aircraft) {
+      if (!present.has(hex) && now - ac.lastSeen > REMOVE_MS) {
+        ac.el.remove();
+        aircraft.delete(hex);
+        if (selected === hex) selected = null;
+      }
+    }
+    legendSig = "";
+  }
+
+  function createAircraft(raw) {
+    const el = document.createElement("div");
+    el.className = "ac";
+    el.style.setProperty("--c", colorFor(raw.hex));
+    el.innerHTML =
+      '<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--c)" d="M12 1.4 14.2 9.7 21.6 12l-.2 1.7-7.3-1.6-.8 7.4 1.9 1.1v.9L12 20.4 9 21.5v-.9l1.9-1.1-.8-7.4L2.6 13.7 2.4 12l7.4-2.3L12 1.4z"/></svg></div>' +
+      '<div class="card"><div class="cs"></div><div class="ty"></div><div class="rt"></div><div class="meta"><span class="alt"></span><span class="chip"></span></div><div class="detail"></div></div>';
+    const icon = el.querySelector(".icon");
+    const svg = el.querySelector(".icon svg");
+    const card = el.querySelector(".card");
+    icon.addEventListener("pointerdown", (event) => armPlaneTap(event, raw.hex));
+    card.addEventListener("pointerdown", (event) => armPlaneTap(event, raw.hex));
+    pins.appendChild(el);
+    return {
+      hex: raw.hex,
+      el,
+      icon,
+      svg,
+      card,
+      color: colorFor(raw.hex),
+      trail: [],
+      seeded: false,
+      lastTrailT: 0,
+      sig: "",
+      displayTrack: num(raw.track),
+      track: num(raw.track),
+      gs: num(raw.gs) || 0,
+      vrate: num(raw.vrate) || 0,
+      fixLat: raw.lat,
+      fixLon: raw.lon,
+      fixAlt: num(raw.geom) || num(raw.alt) || 0,
+      fixMs: Date.now(),
+      lastSeen: Date.now(),
+      corr: null,
+      callsign: "",
+      reg: "",
+      type: "",
+      desc: "",
+      operator: "",
+      squawk: "",
+      onGround: false,
+    };
+  }
+
+  function applyFix(ac, raw, now) {
+    const seen = Math.min(EXTRAP_MAX_S, Math.max(0, num(raw.seenPos) || 0));
+    const fixMs = now - seen * 1000;
+    const current = ac.fixMs ? sampleAircraft(ac, now) : null;
+    ac.callsign = (raw.callsign || "").trim().toUpperCase();
+    ac.reg = raw.reg || "";
+    ac.type = raw.type || "";
+    ac.desc = raw.desc || "";
+    ac.operator = raw.operator || "";
+    ac.squawk = raw.squawk || "";
+    ac.onGround = !!raw.onGround;
+    ac.gs = num(raw.gs) || 0;
+    ac.vrate = num(raw.vrate) || 0;
+    const track = num(raw.track);
+    if (track != null) ac.track = track;
+    if (ac.displayTrack == null && track != null) ac.displayTrack = track;
+    ac.fixLat = raw.lat;
+    ac.fixLon = raw.lon;
+    ac.fixAlt = num(raw.geom) ?? num(raw.alt) ?? 0;
+    ac.fixMs = fixMs;
+    ac.lastSeen = now;
+    if (current) {
+      const predicted = sampleAircraft({ ...ac, corr: null }, now);
+      ac.corr = {
+        dLat: current.lat - predicted.lat,
+        dLon: current.lon - predicted.lon,
+        dAlt: current.alt - predicted.alt,
+        t0: now,
+        dur: 2400,
+      };
+    }
+  }
+
+  function sampleAircraft(ac, now) {
+    const dt = Math.min(EXTRAP_MAX_S, Math.max(0, (now - ac.fixMs) / 1000));
+    const moved = move(ac.fixLat, ac.fixLon, ac.track || 0, ac.gs || 0, dt);
+    let alt = Math.max(0, (ac.fixAlt || 0) + (ac.vrate || 0) * dt / 60);
+    let lat = moved.lat;
+    let lon = moved.lon;
+    if (ac.corr) {
+      const u = Math.min(1, (now - ac.corr.t0) / ac.corr.dur);
+      const keep = 1 - (u * u * (3 - 2 * u));
+      lat += ac.corr.dLat * keep;
+      lon += ac.corr.dLon * keep;
+      alt = Math.max(0, alt + ac.corr.dAlt * keep);
+    }
+    return { lat, lon, alt, gs: ac.gs || 0 };
+  }
+
+  function rememberTrail(ac, sample, now) {
+    if (now - ac.lastTrailT < TRAIL_EVERY_MS) return;
+    const last = ac.trail[ac.trail.length - 1];
+    if (last && distanceNm(sample.lat, sample.lon, last.lat, last.lon) < 0.012 && Math.abs(sample.alt - last.alt) < 80) {
+      ac.lastTrailT = now;
+      return;
+    }
+    ac.trail.push({ lat: sample.lat, lon: sample.lon, alt: sample.alt, t: now });
+    if (ac.trail.length > TRAIL_MAX) ac.trail.splice(0, ac.trail.length - TRAIL_MAX);
+    ac.lastTrailT = now;
+  }
+
+  function stepHeading(ac, dt) {
+    if (ac.track == null) return;
+    if (ac.displayTrack == null) {
+      ac.displayTrack = ac.track;
+      return;
+    }
+    const delta = angDiff(ac.track, ac.displayTrack);
+    const k = 1 - Math.exp(-dt * 5);
+    ac.displayTrack = normDeg(ac.displayTrack + delta * k);
+  }
+
+  function visibleAircraft(ac) {
+    return Date.now() - ac.lastSeen < REMOVE_MS;
+  }
+
+  function queueRoute(callsign) {
+    const cs = (callsign || "").trim().toUpperCase();
+    if (!/^[A-Z][A-Z0-9]{2,7}$/.test(cs)) return;
+    const hit = routes.get(cs);
+    if (hit) {
+      const ttl = hit.unknown ? ROUTE_MISS_MS : ROUTE_TTL_MS;
+      if (Date.now() - hit.at < ttl) return;
+    }
+    if (routeQueue.includes(cs)) return;
+    routeQueue.push(cs);
+    pumpRoutes();
+  }
+
+  function pumpRoutes() {
+    while (routeActive < 2 && routeQueue.length) {
+      const cs = routeQueue.shift();
+      routeActive += 1;
+      lookupRoute(cs).finally(() => {
+        routeActive -= 1;
+        window.setTimeout(pumpRoutes, 180);
+      });
+    }
+  }
+
+  async function lookupRoute(cs) {
+    try {
+      const res = await fetch("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(cs));
+      if (res.status === 404) {
+        storeRoute(cs, { unknown: true });
+        return;
+      }
+      if (!res.ok) return;
+      const body = await res.json();
+      const flight = body && body.response && body.response.flightroute;
+      if (!flight || !flight.origin || !flight.destination) {
+        storeRoute(cs, { unknown: true });
+        return;
+      }
+      storeRoute(cs, {
+        unknown: false,
+        origin: place(flight.origin),
+        dest: place(flight.destination),
+        airline: flight.airline && flight.airline.name,
+      });
+    } catch {
+      /* leave it uncached and try again on a later poll */
+    }
+  }
+
+  function place(airport) {
+    return {
+      city: airport.municipality || airport.iata_code || airport.icao_code || "",
+      name: airport.name || "",
+      iata: airport.iata_code || "",
+      icao: airport.icao_code || "",
+    };
+  }
+
+  function storeRoute(cs, row) {
+    routes.set(cs, { ...row, at: Date.now() });
+    legendSig = "";
+    for (const ac of aircraft.values()) {
+      if (ac.callsign === cs) ac.sig = "";
+    }
+    scheduleSave();
+  }
+
+  function routeText(ac, route) {
+    if (!ac.callsign) return "";
+    if (!route) return "";
+    if (route.unknown) return airlineLike(ac.callsign) ? "route unavailable" : "";
+    if (!route.origin || !route.dest) return "";
+    const from = route.origin.city || route.origin.iata;
+    const to = route.dest.city || route.dest.iata;
+    if (!from || !to) return "";
+    return from + " → " + to;
+  }
+
+  function routeRole(route) {
+    if (!route || route.unknown || !route.origin || !route.dest) return "";
+    const from = isClt(route.origin);
+    const to = isClt(route.dest);
+    if (from && to) return "local";
+    if (to) return "arriving";
+    if (from) return "departing";
+    return "";
+  }
+
+  function isClt(airport) {
+    return airport.iata === "CLT" || airport.icao === "KCLT";
+  }
+
+  function airlineLike(cs) {
+    return /^[A-Z]{2,3}\d/.test(cs);
+  }
+
+  function loadRoutes() {
+    try {
+      const raw = localStorage.getItem(ROUTE_STORE);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const now = Date.now();
+      for (const [cs, row] of Object.entries(data)) {
+        const ttl = row.unknown ? ROUTE_MISS_MS : ROUTE_TTL_MS;
+        if (row && row.at && now - row.at < ttl) routes.set(cs, row);
+      }
+    } catch {
+      /* private mode */
+    }
+  }
+
+  function scheduleSave() {
+    if (saveTimer) return;
+    saveTimer = window.setTimeout(() => {
+      saveTimer = 0;
+      try {
+        const data = {};
+        const entries = [...routes.entries()].slice(-300);
+        for (const [cs, row] of entries) data[cs] = row;
+        localStorage.setItem(ROUTE_STORE, JSON.stringify(data));
+      } catch {
+        /* ignore quota */
+      }
+    }, 1200);
+  }
+
+  function colorFor(hex) {
+    let hash = 2166136261;
+    const text = String(hex || "");
+    for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+    const slot = (hash >>> 0) % 32;
+    const hue = (slot % 16) * 22.5 + 8;
+    const light = 66 + ((slot >> 4) % 2) * 10;
+    return hslToHex(hue, 52, light);
+  }
+
+  function hslToHex(h, s, l) {
+    s /= 100;
+    l /= 100;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => {
+      const k = (n + h / 30) % 12;
+      const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+      return Math.round(255 * color).toString(16).padStart(2, "0");
+    };
+    return "#" + f(0) + f(8) + f(4);
+  }
+
+  function move(lat, lon, trackDeg, gsKnots, dtSec) {
+    if (!gsKnots || !dtSec || trackDeg == null) return { lat, lon };
+    const nm = (gsKnots * dtSec) / 3600;
+    const radians = (trackDeg * Math.PI) / 180;
+    const north = nm * Math.cos(radians);
+    const east = nm * Math.sin(radians);
+    const dLat = north / 60;
+    const cosLat = Math.cos((lat * Math.PI) / 180) || 1e-6;
+    const dLon = east / (60 * cosLat);
+    return { lat: lat + dLat, lon: lon + dLon };
+  }
+
+  function distanceNm(lat, lon, lat2 = cfg.lat, lon2 = cfg.lon) {
+    const dLat = (lat - lat2) * 60;
+    const dLon = (lon - lon2) * 60 * Math.cos((lat2 * Math.PI) / 180);
+    return Math.hypot(dLat, dLon);
+  }
+
+  function angDiff(target, current) {
+    return ((target - current + 540) % 360) - 180;
+  }
+
+  function feetToMeters(feet) {
+    return Math.max(0, (feet || 0) * FT_TO_M);
+  }
+
+  function formatAlt(feet, onGround) {
+    if (onGround && !(feet > 50)) return "ground";
+    if (feet == null || Number.isNaN(feet)) return "—";
+    const rounded = Math.round(feet / 50) * 50;
+    return rounded.toLocaleString("en-US") + " ft";
+  }
+
+  function formatVrate(fpm) {
+    const rounded = Math.round(fpm / 50) * 50;
+    if (Math.abs(rounded) < 50) return "level";
+    return (rounded > 0 ? "+" : "−") + Math.abs(rounded).toLocaleString("en-US") + " ft/min";
+  }
+
+  function titleCaseOperator(value) {
+    return value
+      .toLowerCase()
+      .replace(/\b([a-z])/g, (m) => m.toUpperCase())
+      .replace(/\bInc\b/, "Inc");
+  }
+
+  function cardinal(deg) {
+    const names = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    const index = Math.round(normDeg(deg) / 22.5) % 16;
+    return names[index];
+  }
+
+  function num(value) {
+    return typeof value === "number" && Number.isFinite(value) ? value : null;
+  }
+
+  function onKey(event) {
+    if (event.key === "h" || event.key === "H") {
+      document.body.classList.toggle("chrome-off");
+    } else if (event.key === "f" || event.key === "F") {
+      toggleFullscreen();
+    } else if (event.key === "r" || event.key === "R") {
+      viewLocked = true;
+      applyView(true);
+    } else if (event.key === "Escape") {
+      setSelected(null);
+    }
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      const node = document.documentElement;
+      if (node.requestFullscreen) node.requestFullscreen().catch(() => {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  async function requestWake() {
+    if (!("wakeLock" in navigator)) return;
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+    } catch {
+      wakeLock = null;
+    }
+  }
+})();
+
+</script>
+</body>
+</html>
