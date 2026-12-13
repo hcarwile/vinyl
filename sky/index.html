@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07080c">
+  <meta name="pinestraw-sky" content="ambient-345">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Pinestraw Sky">
   <title>Pinestraw Sky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACq0lEQVR42u3csQ6CMBSGUTYdfP9ndHFz18TdhCZQ7v17hm+m3B4XC2y3++MjpbQZgoCWgJaAloAW0BLQEtAS0BLQAloCWgJaAloCWkBLQEtAS0BLQAtoCWgJaAloCegrer7ev8wCaKAFNNBAC2igtR8z1EADLaCBBtoggAZa45ihBhpoAQ000AIaaI1jhhpooAU00EBrEmaogQZaQAMNtIAGWuOYoQYaaAENNNACGmiNY4YaaKAFNNBAC2igYX5DDTTQQAMNtICuihlqoIEW0EADLaCBhhlqoIEGGmigBTTQQGsGZqiBBlpAAw20gAYaZqiBBhpooIEW0GUxQw000AIaaKAFNNAwQw000EADDTTQhgA00CCDDTTEcAMNMdxAhyOGG+hIwIAvDHoVxKvj3iCGG2iI4QYaYMCBhhjuTNCAwd0eNEhwtwcNDNytQUMBeHvQNh7uCNA2GWygi27M7GsCDfSpm1BhHUADfdjAq64N6AVBd7mXlJkD3WCY1g501OCSIABdZHDpB0Ip9xd9sJJyxLrasXKXeygJ2tN/PeYA9J8heCY743nkJUF73cu7f0ADLaCBBlplQJsv0EALaKCBFtBAAw000EAL6AzUZgs00AIaaKB1MmhzBRpoAQ000AIaaKCBBhpoAZ2B2kyBBlpAAw20gj7KArSABhpooIEGWkADLaCBBlrnoTZLoIEW0EADrZNBmyPQQAtooIEW0EADDTTQQAtooAV0OdRmCDTQAtrDSUBr4mcMwAY6BjLUQMdBBhvoWMxgAx0HGWqgyx6WgA10O8z+twa6PegrfkD2CejDgaVdG+gFQa+4DqDDQFsT0BGgK6/PPgEtoCWgJaAloCWgBbQEtAS0BLQEtICWgJaAloAW0IYgoCWgJaAloAW0BLQEtAS0tKcvABWC6dlqKEoAAAAASUVORK5CYII=">
   <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACq0lEQVR42u3csQ6CMBSGUTYdfP9ndHFz18TdhCZQ7v17hm+m3B4XC2y3++MjpbQZgoCWgJaAloAW0BLQEtAS0BLQAloCWgJaAloCWkBLQEtAS0BLQAtoCWgJaAloCegrer7ev8wCaKAFNNBAC2igtR8z1EADLaCBBtoggAZa45ihBhpoAQ000AIaaI1jhhpooAU00EBrEmaogQZaQAMNtIAGWuOYoQYaaAENNNACGmiNY4YaaKAFNNBAC2igYX5DDTTQQAMNtICuihlqoIEW0EADLaCBhhlqoIEGGmigBTTQQGsGZqiBBlpAAw20gAYaZqiBBhpooIEW0GUxQw000AIaaKAFNNAwQw000EADDTTQhgA00CCDDTTEcAMNMdxAhyOGG+hIwIAvDHoVxKvj3iCGG2iI4QYaYMCBhhjuTNCAwd0eNEhwtwcNDNytQUMBeHvQNh7uCNA2GWygi27M7GsCDfSpm1BhHUADfdjAq64N6AVBd7mXlJkD3WCY1g501OCSIABdZHDpB0Ip9xd9sJJyxLrasXKXeygJ2tN/PeYA9J8heCY743nkJUF73cu7f0ADLaCBBlplQJsv0EALaKCBFtBAAw000EAL6AzUZgs00AIaaKB1MmhzBRpoAQ000AIaaKCBBhpoAZ2B2kyBBlpAAw20gj7KArSABhpooIEGWkADLaCBBlrnoTZLoIEW0EADrZNBmyPQQAtooIEW0EADDTTQQAtooAV0OdRmCDTQAtrDSUBr4mcMwAY6BjLUQMdBBhvoWMxgAx0HGWqgyx6WgA10O8z+twa6PegrfkD2CejDgaVdG+gFQa+4DqDDQFsT0BGgK6/PPgEtoCWgJaAloCWgBbQEtAS0BLQEtICWgJaAloAW0IYgoCWgJaAloAW0BLQEtAS0tKcvABWC6dlqKEoAAAAASUVORK5CYII=">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
@@ -16,21 +20,22 @@
 :root {
   color-scheme: dark;
   --bg: #07080c;
-  --ink: #e8edf4;
+  --ink: #f3f0ea;
   --muted: #9aa3b2;
-  --dim: #6e7786;
-  --glass: rgba(8, 10, 14, 0.78);
-  --line: rgba(255, 255, 255, 0.1);
+  --dim: #6d7684;
+  --line: rgba(255, 255, 255, 0.08);
   --live: #8fd0ae;
   --stale: #e0b15a;
   --bad: #e08b7a;
-  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+  --accent: #c5ced8;
+  font-family: Outfit, "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
+  width: 100%;
   height: 100%;
   height: 100dvh;
   background: var(--bg);
@@ -39,13 +44,25 @@ html, body {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overscroll-behavior: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#map, #sky, #pins {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 #map {
-  position: fixed;
-  inset: 0;
   background: var(--bg);
   z-index: 0;
+}
+
+#sky {
+  z-index: 1;
+  pointer-events: none;
 }
 
 body::after {
@@ -53,146 +70,193 @@ body::after {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0, 0, 0, 0.32) 100%);
-}
-
-#sky, #pins {
-  position: fixed;
-  inset: 0;
   z-index: 2;
-  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 54%, rgba(0, 0, 0, 0.34) 100%);
 }
 
-#pins { z-index: 3; }
+#pins { z-index: 3; pointer-events: none; }
 
-.ac {
+.pin {
   position: absolute;
   left: 0;
   top: 0;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  will-change: transform;
 }
 
-.ac .icon {
+.pin .hit {
   position: absolute;
   left: 0;
   top: 0;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   pointer-events: auto;
   touch-action: manipulation;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+  cursor: pointer;
 }
 
-.ac .icon svg {
-  display: block;
+.pin .hit:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
+}
+
+.pin .flt {
   position: absolute;
-  left: 11px;
-  top: 11px;
-  width: 22px;
-  height: 22px;
-  transform-origin: 50% 50%;
-}
-
-.card.flip {
-  left: auto;
-  right: 16px;
-}
-
-.card {
-  position: absolute;
-  left: 16px;
+  left: 12px;
   top: -18px;
-  pointer-events: auto;
-  touch-action: manipulation;
-  min-width: 128px;
-  max-width: min(320px, calc(100vw - 28px));
-  padding: 5px 8px 6px;
-  border-radius: 8px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--c, #c5ccd6);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-}
-
-.cs {
-  font-size: 13px;
-  font-weight: 560;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-}
-
-.ty, .rt, .meta {
   font-size: 12px;
-  line-height: 1.35;
   font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--c, #c5ced8);
+  opacity: 0.74;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.55);
 }
 
-.ty { color: #d5dbe4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rt { color: var(--c, #c5ccd6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.meta { color: var(--muted); display: flex; gap: 6px; align-items: center; }
-
-.chip {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-.chip.arr { color: #9fd7c2; }
-.chip.dep { color: #f0c48a; }
-.chip:empty { display: none; }
-
-.detail {
-  display: none;
-  margin-top: 5px;
-  padding-top: 5px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.4;
-  white-space: normal;
-}
-
-.ac.open .detail,
-.ac:hover .detail { display: block; }
-
-.ac.open { z-index: 5; }
-.ac.open .card { background: rgba(8, 10, 14, 0.92); }
+.pin.flip .flt { left: auto; right: 12px; }
+.pin.below .flt { top: 10px; }
+.pin.over .flt { opacity: 0.46; }
+.pin.spot .flt { opacity: 0.96; }
 
 .home-label {
   position: absolute;
   left: 0;
   top: 0;
-  transform: translate(-50%, 10px);
   pointer-events: none;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 9px;
+  letter-spacing: 0.22em;
   text-transform: lowercase;
-  color: rgba(232, 237, 244, 0.55);
+  color: rgba(236, 232, 224, 0.5);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
-#hud, #legend, #compass, #tools, #hint, #credit {
+#spot {
   position: fixed;
-  z-index: 4;
+  z-index: 5;
+  left: max(40px, env(safe-area-inset-left));
+  bottom: max(36px, env(safe-area-inset-bottom));
+  width: min(380px, calc(100vw - 80px));
+  padding: 15px 20px 14px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(10, 12, 16, 0.74), rgba(10, 12, 16, 0.58));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
+#spot.on {
+  opacity: 1;
+  transform: none;
+}
+
+#spot .bar {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+#spot p { margin: 0; }
+
+#spot-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+#spot-flight {
+  margin-top: 3px;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+}
+
+#spot-airline {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: rgba(232, 236, 242, 0.82);
+}
+
+#spot-type {
+  margin-top: 1px;
+  font-size: 13px;
+  color: rgba(186, 194, 204, 0.66);
+}
+
+#spot-airline:empty { display: none; }
+#spot-airline:empty + #spot-type { margin-top: 8px; }
+
+#spot-route {
+  margin-top: 11px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: rgba(244, 241, 234, 0.92);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#spot-route:empty { display: none; }
+
+#spot-alt {
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(176, 184, 194, 0.58);
+  font-variant-numeric: tabular-nums;
+}
+
+#hud, #compass, #tools {
+  position: fixed;
+  z-index: 6;
+  transition: opacity 1.05s ease;
+}
+
+body.idle #hud,
+body.idle #compass,
+body.idle #tools,
+body.chrome-off #hud,
+body.chrome-off #compass,
+body.chrome-off #tools {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.idle #live-dot { animation: none; }
+
 #hud {
-  top: 22px;
-  left: 22px;
+  top: 26px;
+  left: 28px;
 }
 
 #clock {
   font-weight: 300;
-  font-size: 28px;
-  letter-spacing: 0.04em;
+  font-size: 26px;
+  letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
 #count {
-  margin-top: 8px;
+  margin-top: 7px;
   font-size: 13px;
   color: var(--muted);
 }
@@ -213,7 +277,6 @@ body::after {
   height: 7px;
   border-radius: 50%;
   background: var(--dim);
-  box-shadow: 0 0 0 0 rgba(143, 208, 174, 0.6);
 }
 
 #live.ok #live-dot {
@@ -229,101 +292,25 @@ body::after {
   100% { box-shadow: 0 0 0 8px rgba(143, 208, 174, 0); }
 }
 
-#legend {
-  top: 22px;
-  right: 22px;
-  width: min(280px, calc(100vw - 44px));
-  max-height: min(52vh, 560px);
-  display: flex;
-  flex-direction: column;
-  padding: 10px 10px 8px;
-  border-radius: 12px;
-  background: rgba(8, 10, 14, 0.62);
-  border: 1px solid var(--line);
-}
-
-#legend-toggle {
-  appearance: none;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 0;
-  padding: 2px 6px 8px;
-  border: 0;
-  background: transparent;
-  color: var(--dim);
-  font: inherit;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-align: left;
-  cursor: default;
-  touch-action: manipulation;
-}
-#legend-n:empty { display: none; }
-
-#legend-list {
-  overflow: auto;
-  min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 10px minmax(0, 1fr);
-  column-gap: 8px;
-  width: 100%;
-  text-align: left;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 6px;
-  cursor: pointer;
-  font: inherit;
-  touch-action: manipulation;
-}
-.row i {
-  width: 8px;
-  height: 8px;
-  margin-top: 4px;
-  border-radius: 50%;
-  background: var(--c);
-}
-.row b { font-weight: 560; letter-spacing: 0.03em; }
-.row > span { min-width: 0; }
-.row .l1, .row .l2 { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.row .l1 { font-size: 12px; }
-.row .ty { color: var(--muted); font-weight: 400; }
-.row .l2 { font-size: 11px; color: var(--c); }
-.row:hover, .row.on { background: rgba(255, 255, 255, 0.05); }
-.empty {
-  color: var(--dim);
-  font-size: 12px;
-  padding: 4px 6px 8px;
-}
-
 #compass {
-  left: 22px;
-  bottom: 28px;
-  width: 92px;
-  color: rgba(232, 237, 244, 0.82);
+  left: 50%;
+  bottom: 22px;
+  width: 78px;
+  transform: translateX(-50%);
+  color: rgba(232, 237, 244, 0.72);
   text-align: center;
 }
 
 .rose-wrap {
   position: relative;
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 6px;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 4px;
 }
 
 .rose {
-  width: 84px;
-  height: 84px;
+  width: 68px;
+  height: 68px;
   transform-origin: 50% 50%;
 }
 
@@ -334,13 +321,13 @@ body::after {
   width: 0;
   height: 0;
   transform: translateX(-50%);
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 7px solid rgba(232, 237, 244, 0.9);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid rgba(232, 237, 244, 0.85);
 }
 
 #bearing-readout {
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
@@ -352,28 +339,27 @@ body::after {
 }
 
 #tools {
-  top: 18px;
+  top: 22px;
   right: 22px;
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
-#legend { top: 64px; }
-
 #reset, #full {
   appearance: none;
   border: 1px solid var(--line);
-  background: rgba(8, 10, 14, 0.62);
+  background: rgba(8, 10, 14, 0.55);
   color: var(--muted);
   border-radius: 999px;
   font: inherit;
   font-size: 12px;
   letter-spacing: 0.04em;
-  padding: 6px 10px;
+  padding: 6px 12px;
   cursor: pointer;
   touch-action: manipulation;
 }
+
 #full {
   width: 32px;
   height: 32px;
@@ -382,138 +368,127 @@ body::after {
   place-items: center;
   border-radius: 50%;
 }
-#reset:hover, #full:hover { color: var(--ink); }
 
-#hint {
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(154, 163, 178, 0.7);
-}
+#reset:hover, #full:hover,
+#reset:focus-visible, #full:focus-visible { color: var(--ink); }
 
 #credit {
-  right: 10px;
-  bottom: 6px;
+  position: fixed;
+  z-index: 4;
+  right: 8px;
+  bottom: 20px;
   margin: 0;
-  font-size: 10px;
-  color: rgba(154, 163, 178, 0.55);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: rgba(198, 206, 214, 0.62);
+  pointer-events: auto;
 }
+
 #credit a { color: inherit; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .maplibregl-ctrl-attrib {
   background: transparent !important;
-  font-size: 10px;
+  font-size: 9px !important;
+  line-height: 1.3 !important;
 }
-.maplibregl-ctrl-attrib a { color: rgba(200, 208, 220, 0.7) !important; }
-.maplibregl-ctrl-bottom-right { bottom: 18px; }
-.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right { display: none; }
 
-body.chrome-off #hud,
-body.chrome-off #legend,
-body.chrome-off #tools,
-body.chrome-off #hint { display: none; }
-
-body.narrow #legend-toggle {
-  cursor: pointer;
+.maplibregl-ctrl-attrib-inner { color: rgba(214, 220, 228, 0.9) !important; }
+.maplibregl-ctrl-attrib a { color: rgba(232, 238, 244, 0.95) !important; }
+.maplibregl-ctrl-bottom-right {
+  position: fixed !important;
+  bottom: 3px;
+  right: 8px;
+  margin: 0 !important;
+  z-index: 4;
 }
-body.narrow #legend-toggle::after {
-  content: "▾";
-  letter-spacing: 0;
-  opacity: 0.75;
-}
-body.narrow #legend.collapsed #legend-toggle::after {
-  content: "▸";
-}
-body.narrow #legend.collapsed #legend-list {
-  display: none;
-}
-body.narrow #hint,
-body.narrow #credit {
-  display: none;
-}
-body.narrow .card {
-  min-width: 0;
-  max-width: min(176px, 46vw);
-  padding: 4px 6px 5px;
-}
-body.narrow .cs { font-size: 12px; }
-body.narrow .ty,
-body.narrow .rt,
-body.narrow .meta { font-size: 11px; }
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-top-left,
+.maplibregl-ctrl-top-right { display: none; }
+.maplibregl-compact-show { display: none !important; }
 
 @media (max-width: 720px) {
   #hud {
     top: calc(12px + env(safe-area-inset-top));
-    left: calc(12px + env(safe-area-inset-left));
-    max-width: calc(100vw - 158px);
+    left: calc(14px + env(safe-area-inset-left));
+    max-width: calc(100vw - 120px);
   }
   #clock { font-size: 20px; }
+  #count { margin-top: 4px; font-size: 12px; }
   #tools {
     top: calc(10px + env(safe-area-inset-top));
     right: calc(10px + env(safe-area-inset-right));
   }
   #compass {
-    left: calc(6px + env(safe-area-inset-left));
-    bottom: calc(6px + env(safe-area-inset-bottom));
-    transform: scale(0.7);
-    transform-origin: left bottom;
-  }
-  #legend {
-    top: auto;
-    bottom: calc(10px + env(safe-area-inset-bottom));
     left: auto;
-    right: calc(10px + env(safe-area-inset-right));
-    width: min(268px, calc(100vw - 108px));
-    max-height: min(38vh, 320px);
+    right: calc(8px + env(safe-area-inset-right));
+    top: calc(54px + env(safe-area-inset-top));
+    bottom: auto;
+    transform: scale(0.62);
+    transform-origin: top right;
   }
+  #spot {
+    left: calc(12px + env(safe-area-inset-left));
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 12px 14px 11px 14px;
+    border-radius: 16px;
+  }
+  #spot-flight { font-size: 22px; letter-spacing: 0.12em; }
+  #spot-route { font-size: 14px; }
+  #credit { display: none; }
+  .maplibregl-ctrl-bottom-right { bottom: calc(4px + env(safe-area-inset-bottom)) !important; }
+  .pin .hit { width: 44px; height: 44px; }
+  .pin .flt { font-size: 11px; letter-spacing: 0.08em; }
 }
 
 @media (max-height: 520px) {
   #hud {
     top: calc(8px + env(safe-area-inset-top));
-    left: calc(10px + env(safe-area-inset-left));
-    max-width: calc(100vw - 168px);
+    left: calc(12px + env(safe-area-inset-left));
   }
   #clock { font-size: 18px; }
-  #count { margin-top: 2px; }
-  #live { margin-top: 1px; }
+  #count, #live { margin-top: 1px; }
   #tools {
     top: calc(8px + env(safe-area-inset-top));
     right: calc(8px + env(safe-area-inset-right));
   }
   #compass {
-    left: calc(4px + env(safe-area-inset-left));
-    bottom: calc(2px + env(safe-area-inset-bottom));
-    transform: scale(0.56);
-    transform-origin: left bottom;
-  }
-  #legend {
-    top: calc(48px + env(safe-area-inset-top));
-    bottom: calc(8px + env(safe-area-inset-bottom));
     left: auto;
-    right: calc(8px + env(safe-area-inset-right));
-    width: min(240px, 44vw);
-    max-height: none;
-  }
-  body.narrow #legend.collapsed {
+    right: calc(6px + env(safe-area-inset-right));
+    top: calc(48px + env(safe-area-inset-top));
     bottom: auto;
+    transform: scale(0.5);
+    transform-origin: top right;
   }
-  body.narrow .card { max-width: min(168px, 34vw); }
+  #spot {
+    left: calc(10px + env(safe-area-inset-left));
+    right: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    width: min(300px, 48vw);
+    padding: 8px 12px 8px 12px;
+  }
+  #spot-flight { font-size: 18px; }
+  #spot-kicker { font-size: 9px; }
+  #spot-airline, #spot-type, #spot-route { font-size: 12px; }
+  #spot-route { margin-top: 6px; }
 }
 
-body.narrow #legend.collapsed {
-  width: auto;
-  max-height: none;
-  padding: 0;
+@media (prefers-reduced-motion: reduce) {
+  #spot, #hud, #compass, #tools { transition: none; }
 }
-body.narrow #legend.collapsed #legend-toggle {
-  width: auto;
-  padding: 8px 12px;
-}
-
 </style>
 </head>
 <body>
@@ -521,18 +496,21 @@ body.narrow #legend.collapsed #legend-toggle {
   <canvas id="sky" aria-hidden="true"></canvas>
   <div id="pins"></div>
 
+  <aside id="spot" aria-label="Featured flight" aria-live="polite" aria-hidden="true">
+    <div class="bar" aria-hidden="true"></div>
+    <p id="spot-kicker"></p>
+    <p id="spot-flight"></p>
+    <p id="spot-airline"></p>
+    <p id="spot-type"></p>
+    <p id="spot-route"></p>
+    <p id="spot-alt"></p>
+  </aside>
+
   <header id="hud">
     <div id="clock">–:–:–</div>
     <div id="count">Listening…</div>
     <div id="live"><span id="live-dot"></span><span id="live-text">connecting</span></div>
   </header>
-
-  <aside id="legend" aria-label="Aircraft in range">
-    <button type="button" id="legend-toggle" class="legend-title" aria-expanded="true" aria-controls="legend-list">
-      <span>In range<span id="legend-n"></span></span>
-    </button>
-    <div id="legend-list"></div>
-  </aside>
 
   <div id="compass" aria-live="polite">
     <div class="rose-wrap">
@@ -546,7 +524,7 @@ body.narrow #legend.collapsed #legend-toggle {
       </svg>
       <div class="lubber" aria-hidden="true"></div>
     </div>
-    <div id="bearing-readout">160° SSE</div>
+    <div id="bearing-readout">345° NNW</div>
     <div id="pitch-readout">pitch 55°</div>
   </div>
 
@@ -559,11 +537,11 @@ body.narrow #legend.collapsed #legend-toggle {
     </button>
   </div>
 
-  <p id="hint">H hides panels · F fullscreen</p>
-  <p id="credit">Positions <a href="https://adsb.lol/" target="_blank" rel="noreferrer">adsb.lol</a> · <a href="https://adsb.fi/" target="_blank" rel="noreferrer">adsb.fi</a> · routes <a href="https://www.adsbdb.com/" target="_blank" rel="noreferrer">adsbdb</a></p>
+  <p id="credit">Positions <a href="https://adsb.lol/" target="_blank" rel="noreferrer">adsb.lol</a> · routes <a href="https://www.adsbdb.com/" target="_blank" rel="noreferrer">adsbdb</a></p>
+  <p class="sr">Move the pointer to show the clock and controls. F toggles fullscreen. R resets the view.</p>
 
   <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-  <script>
+<script>
 /* ICAO type designators to readable names.
    Preferred names override OpenFlights (public domain) labels.
    Feed descriptions are cleaned in aircraftTypeName when no preferred name exists. */
@@ -890,7 +868,7 @@ body.narrow #legend.collapsed #legend-toggle {
 
 </script>
 <script>
-/* Pinestraw Sky — live aircraft over the house, pitched and turned toward 160°. */
+/* Pinestraw Sky — ambient night view over the house, pitched and turned toward 345°. */
 (function () {
   const STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
   const FT_TO_M = 0.3048;
@@ -898,11 +876,21 @@ body.narrow #legend.collapsed #legend-toggle {
   const MAX_POLL_MS = 60000;
   const REMOVE_MS = 90000;
   const EXTRAP_MAX_S = 22;
-  const TRAIL_EVERY_MS = 1000;
-  const TRAIL_MAX = 400;
+  const TRAIL_EVERY_MS = 1100;
+  const TRAIL_MAX = 56;
+  const TAIL_MS = 64000;
   const ROUTE_TTL_MS = 3 * 60 * 60 * 1000;
   const ROUTE_MISS_MS = 20 * 60 * 1000;
   const ROUTE_STORE = "pinestraw-sky-routes-v1";
+  const SPOT_MS = 10000;
+  const HOLD_MS = 22000;
+  const IDLE_MS = 4500;
+  const STORY = {
+    arriving: { key: "arriving", color: "#f0b56a", trail: 1, dot: 1, label: 0.8, kicker: "Arrival" },
+    departing: { key: "departing", color: "#7ed4e4", trail: 1, dot: 1, label: 0.8, kicker: "Departure" },
+    local: { key: "local", color: "#e4d2b0", trail: 0.85, dot: 0.92, label: 0.72, kicker: "Local" },
+    over: { key: "over", color: "#c5ced8", trail: 0.4, dot: 0.62, label: 0.5, kicker: "Passing over" },
+  };
 
   const q = new URLSearchParams(location.search);
   const cfg = {
@@ -910,89 +898,29 @@ body.narrow #legend.collapsed #legend-toggle {
     lon: param(q, "lon", -80.991, -180, 180),
     radius: param(q, "radius", 18, 1, 250),
     zoom: param(q, "zoom", 11.5, 3, 18),
-    bearing: normDeg(param(q, "bearing", 160, -3600, 3600)),
+    bearing: normDeg(param(q, "bearing", 345, -3600, 3600)),
     pitch: param(q, "pitch", 55, 0, 75),
     fov: param(q, "fov", 64, 20, 120),
     ui: q.get("ui") !== "0",
   };
 
-  const hud = document.getElementById("hud");
   const clockEl = document.getElementById("clock");
   const countEl = document.getElementById("count");
   const liveEl = document.getElementById("live");
   const liveText = document.getElementById("live-text");
-  const legend = document.getElementById("legend");
-  const legendList = document.getElementById("legend-list");
-  const legendToggle = document.getElementById("legend-toggle");
-  const legendCount = document.getElementById("legend-n");
-  const narrowQuery = window.matchMedia("(max-width: 720px), (max-height: 520px)");
-  let legendTouched = false;
-  let planeTap = null;
-  let swallowClick = false;
-
-  function syncLegend() {
-    const narrow = narrowQuery.matches;
-    document.body.classList.toggle("narrow", narrow);
-    if (!narrow) legend.classList.remove("collapsed");
-    else if (!legendTouched) legend.classList.add("collapsed");
-    legendToggle.setAttribute("aria-expanded", legend.classList.contains("collapsed") ? "false" : "true");
-  }
-
-  legendToggle.addEventListener("click", () => {
-    if (!narrowQuery.matches) return;
-    legendTouched = true;
-    legend.classList.toggle("collapsed");
-    syncLegend();
-  });
-  if (typeof narrowQuery.addEventListener === "function") {
-    narrowQuery.addEventListener("change", () => {
-      legendTouched = false;
-      syncLegend();
-    });
-  }
-  syncLegend();
-
-  document.addEventListener("pointerup", (event) => {
-    if (!planeTap || event.pointerId !== planeTap.id) return;
-    const start = planeTap;
-    planeTap = null;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (dx * dx + dy * dy > 28 * 28) return;
-    if (Date.now() - start.t > 800) return;
-    swallowClick = true;
-    window.setTimeout(() => { swallowClick = false; }, 400);
-    event.preventDefault();
-    event.stopPropagation();
-    setSelected(selected === start.hex ? null : start.hex);
-  }, true);
-  document.addEventListener("pointercancel", (event) => {
-    if (planeTap && event.pointerId === planeTap.id) planeTap = null;
-  }, true);
-  document.addEventListener("click", (event) => {
-    if (!swallowClick) return;
-    swallowClick = false;
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
-
-  function armPlaneTap(event, hex) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    planeTap = { hex, x: event.clientX, y: event.clientY, id: event.pointerId, t: Date.now() };
-    event.stopPropagation();
-  }
   const rose = document.querySelector(".rose");
   const bearingReadout = document.getElementById("bearing-readout");
   const pitchReadout = document.getElementById("pitch-readout");
   const sky = document.getElementById("sky");
   const pins = document.getElementById("pins");
-  const ctx = sky.getContext("2d");
+  const spot = document.getElementById("spot");
+  const ctx = sky.getContext("2d", { alpha: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!cfg.ui) document.body.classList.add("chrome-off");
 
   const aircraft = new Map();
   const routes = new Map();
-  let selected = null;
   let pollTimer = 0;
   let pollGap = POLL_MS;
   let lastOk = 0;
@@ -1000,20 +928,37 @@ body.narrow #legend.collapsed #legend-toggle {
   let sourceName = "";
   let staleFeed = false;
   let raf = 0;
-  let lastFrame = 0;
-  let lastTrackSync = 0;
   let viewLocked = true;
   let wakeLock = null;
-  let legendSig = "";
   let saveTimer = 0;
+  let idleTimer = 0;
+  let driftBlend = 0;
+  let easeUntil = 0;
+  let lastDrift = 0;
+  let planeTap = null;
+  let swallowClick = false;
+  let compassBearing = null;
+  let compassPitch = null;
   const routeQueue = [];
   let routeActive = 0;
+  const spotState = {
+    hex: null,
+    phase: "out",
+    until: 0,
+    since: 0,
+    next: null,
+    held: null,
+    holdUntil: 0,
+    painted: 0,
+  };
+
   const homeLabel = document.createElement("div");
   homeLabel.className = "home-label";
   homeLabel.textContent = "home";
   pins.appendChild(homeLabel);
 
   loadRoutes();
+  wakeChrome();
 
   if (typeof maplibregl === "undefined") {
     countEl.textContent = "Map library failed to load.";
@@ -1033,16 +978,18 @@ body.narrow #legend.collapsed #legend-toggle {
     attributionControl: true,
     antialias: true,
     fadeDuration: 180,
-    maxTileCacheSize: 40,
+    maxTileCacheSize: 48,
     renderWorldCopies: false,
   });
   if (typeof map.setVerticalFieldOfView === "function") map.setVerticalFieldOfView(cfg.fov);
 
   map.on("load", () => {
     applyView(false);
+    quietBasemap();
     addSky();
+    const attrib = document.querySelector(".maplibregl-ctrl-bottom-right");
+    if (attrib) document.body.appendChild(attrib);
     addHomeDot();
-    addTracks();
     resizeOverlay();
     startLoop();
     poll();
@@ -1050,7 +997,16 @@ body.narrow #legend.collapsed #legend-toggle {
   });
 
   map.on("movestart", (event) => {
-    if (event.originalEvent) viewLocked = false;
+    if (event.originalEvent) {
+      viewLocked = false;
+      easeUntil = 0;
+    }
+  });
+
+  map.on("click", () => {
+    if (swallowClick) return;
+    spotState.held = null;
+    spotState.holdUntil = 0;
   });
 
   map.on("error", (event) => {
@@ -1067,10 +1023,41 @@ body.narrow #legend.collapsed #legend-toggle {
   document.getElementById("reset").addEventListener("click", () => {
     viewLocked = true;
     applyView(true);
+    wakeChrome();
   });
-  document.getElementById("full").addEventListener("click", toggleFullscreen);
+  document.getElementById("full").addEventListener("click", () => {
+    toggleFullscreen();
+    wakeChrome();
+  });
   document.addEventListener("keydown", onKey);
-  map.on("click", () => setSelected(null));
+
+  document.addEventListener("pointerup", (event) => {
+    if (!planeTap || event.pointerId !== planeTap.id) return;
+    const start = planeTap;
+    planeTap = null;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (dx * dx + dy * dy > 28 * 28) return;
+    if (Date.now() - start.t > 800) return;
+    swallowClick = true;
+    window.setTimeout(() => { swallowClick = false; }, 400);
+    event.preventDefault();
+    event.stopPropagation();
+    holdPlane(start.hex);
+  }, true);
+  document.addEventListener("pointercancel", (event) => {
+    if (planeTap && event.pointerId === planeTap.id) planeTap = null;
+  }, true);
+  document.addEventListener("click", (event) => {
+    if (!swallowClick) return;
+    swallowClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  ["pointermove", "pointerdown", "keydown", "touchstart", "wheel"].forEach((name) => {
+    window.addEventListener(name, wakeChrome, { passive: true });
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
@@ -1085,6 +1072,19 @@ body.narrow #legend.collapsed #legend-toggle {
   setInterval(tickClock, 1000);
   tickClock();
 
+  function armPlaneTap(event, hex) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    planeTap = { hex, x: event.clientX, y: event.clientY, id: event.pointerId, t: Date.now() };
+    event.stopPropagation();
+  }
+
+  function wakeChrome() {
+    if (document.body.classList.contains("chrome-off")) return;
+    document.body.classList.remove("idle");
+    window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(() => document.body.classList.add("idle"), IDLE_MS);
+  }
+
   function param(params, name, fallback, min, max) {
     if (!params.has(name)) return fallback;
     const value = Number(params.get(name));
@@ -1097,6 +1097,7 @@ body.narrow #legend.collapsed #legend-toggle {
   }
 
   function applyView(animate) {
+    driftBlend = 0;
     const height = map.getContainer().clientHeight || window.innerHeight;
     const options = {
       center: [cfg.lon, cfg.lat],
@@ -1105,8 +1106,83 @@ body.narrow #legend.collapsed #legend-toggle {
       pitch: cfg.pitch,
       padding: { top: Math.round(height * 0.58), bottom: 0, left: 0, right: 0 },
     };
-    if (animate) map.easeTo({ ...options, duration: 900, essential: true });
-    else map.jumpTo(options);
+    if (animate) {
+      easeUntil = performance.now() + 980;
+      map.easeTo({ ...options, duration: 900, essential: true });
+    } else {
+      easeUntil = performance.now() + 40;
+      map.jumpTo(options);
+    }
+  }
+
+  function quietBasemap() {
+    const hide = /^(place_|poi_|housenumber|roadname_|waterway_label|watername_)/;
+    let layers = [];
+    try { layers = map.getStyle().layers || []; } catch { layers = []; }
+    for (const layer of layers) {
+      const id = layer.id;
+      if (hide.test(id)) {
+        try { map.setLayoutProperty(id, "visibility", "none"); } catch { /* style drift */ }
+      }
+    }
+    const set = (id, prop, value) => {
+      if (!map.getLayer(id)) return;
+      try { map.setPaintProperty(id, prop, value); } catch { /* optional */ }
+    };
+    set("background", "background-color", "#080a0e");
+    set("water", "fill-color", "#172230");
+    set("water_shadow", "fill-opacity", 0);
+    set("landuse_residential", "fill-opacity", 0.28);
+    for (const layer of layers) {
+      if (layer.type !== "line") continue;
+      const id = layer.id;
+      if (/aeroway-runway/.test(id)) {
+        set(id, "line-color", "#31405a");
+        set(id, "line-opacity", 0.72);
+        continue;
+      }
+      if (/aeroway/.test(id)) {
+        set(id, "line-opacity", 0.22);
+        continue;
+      }
+      if (!/road|tunnel|bridge|rail|boundary|waterway/.test(id)) continue;
+      const major = /mot|trunk|motor/.test(id);
+      const mid = /_pri|sec/.test(id);
+      set(id, "line-opacity", major ? 0.42 : mid ? 0.26 : 0.12);
+    }
+    addPlaceWhisper();
+  }
+
+  function addPlaceWhisper() {
+    try {
+      map.addSource("whisper", {
+        type: "geojson",
+        data: {
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [-80.843, 35.227] },
+          properties: { name: "Charlotte" },
+        },
+      });
+      map.addLayer({
+        id: "whisper-label",
+        type: "symbol",
+        source: "whisper",
+        layout: {
+          "text-field": ["get", "name"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 11,
+          "text-letter-spacing": 0.28,
+          "text-transform": "uppercase",
+        },
+        paint: {
+          "text-color": "rgba(186, 194, 204, 0.4)",
+          "text-halo-color": "rgba(0,0,0,0.5)",
+          "text-halo-width": 0.8,
+        },
+      });
+    } catch (err) {
+      console.warn(err);
+    }
   }
 
   function addSky() {
@@ -1123,70 +1199,18 @@ body.narrow #legend.collapsed #legend-toggle {
             "interpolate",
             ["linear"],
             ["sky-radial-progress"],
-            0.55,
-            "rgba(7,8,12,0)",
-            0.82,
-            "#0c1018",
+            0.5,
+            "rgba(8,10,14,0)",
+            0.74,
+            "#0c1016",
             1,
-            "#141b28",
+            "#151b26",
           ],
         },
       });
     } catch (err) {
       console.warn(err);
     }
-  }
-
-  function addTracks() {
-    map.addSource("tracks", {
-      type: "geojson",
-      data: { type: "FeatureCollection", features: [] },
-    });
-    const layout = () => ({ "line-cap": "round", "line-join": "round" });
-    map.addLayer({
-      id: "tracks-glow",
-      type: "line",
-      source: "tracks",
-      layout: layout(),
-      paint: {
-        "line-color": ["get", "color"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 5, 12, 9, 15, 14],
-        "line-opacity": 0.35,
-        "line-blur": 1.2,
-      },
-    });
-    map.addLayer({
-      id: "tracks",
-      type: "line",
-      source: "tracks",
-      layout: layout(),
-      paint: {
-        "line-color": ["get", "color"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.2, 12, 3.6, 15, 5],
-        "line-opacity": 0.95,
-      },
-    });
-  }
-
-  function syncTracks() {
-    const source = map.getSource("tracks");
-    if (!source) return;
-      const features = [];
-    for (const ac of aircraft.values()) {
-      const coordinates = ac.trail.map((point) => [point.lon, point.lat]);
-      if (ac.render) {
-        const tip = [ac.render.lon, ac.render.lat];
-        const last = coordinates[coordinates.length - 1];
-        if (!last || Math.hypot(last[0] - tip[0], last[1] - tip[1]) > 1e-6) coordinates.push(tip);
-      }
-      if (coordinates.length < 2) continue;
-      features.push({
-        type: "Feature",
-        properties: { color: ac.color },
-        geometry: { type: "LineString", coordinates },
-      });
-    }
-    source.setData({ type: "FeatureCollection", features });
   }
 
   function addHomeDot() {
@@ -1203,10 +1227,10 @@ body.narrow #legend.collapsed #legend-toggle {
       type: "circle",
       source: "home",
       paint: {
-        "circle-radius": 16,
-        "circle-color": "#d7e0ec",
-        "circle-opacity": 0.14,
-        "circle-blur": 0.75,
+        "circle-radius": 10,
+        "circle-color": "#f4f1ea",
+        "circle-opacity": 0.1,
+        "circle-blur": 0.8,
       },
     });
     map.addLayer({
@@ -1214,11 +1238,11 @@ body.narrow #legend.collapsed #legend-toggle {
       type: "circle",
       source: "home",
       paint: {
-        "circle-radius": 3.4,
-        "circle-color": "#f3f6fb",
-        "circle-opacity": 0.9,
+        "circle-radius": 2.4,
+        "circle-color": "#f7f4ee",
+        "circle-opacity": 0.75,
         "circle-stroke-width": 1,
-        "circle-stroke-color": "#141820",
+        "circle-stroke-color": "#12141a",
       },
     });
   }
@@ -1226,7 +1250,7 @@ body.narrow #legend.collapsed #legend-toggle {
   function resizeOverlay() {
     const width = map.getContainer().clientWidth;
     const height = map.getContainer().clientHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     sky.width = Math.max(1, Math.round(width * dpr));
     sky.height = Math.max(1, Math.round(height * dpr));
     sky.style.width = width + "px";
@@ -1236,30 +1260,37 @@ body.narrow #legend.collapsed #legend-toggle {
 
   function startLoop() {
     if (raf || document.visibilityState === "hidden") return;
-    lastFrame = performance.now();
     raf = requestAnimationFrame(frame);
   }
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(1, (now - lastFrame) / 1000);
-    lastFrame = now;
+    driftView(now);
     const samples = [];
     for (const ac of aircraft.values()) {
-      stepHeading(ac, dt);
       const sample = sampleAircraft(ac, Date.now());
       ac.render = sample;
       rememberTrail(ac, sample, Date.now());
-      samples.push({ ac, sample });
+      samples.push({ ac, sample, story: storyOf(ac) });
     }
-    drawSky(samples);
+    drawSky(samples, now);
     placePins(samples);
     placeHome();
     updateCompass();
-    if (now - lastTrackSync > 250) {
-      lastTrackSync = now;
-      syncTracks();
-    }
+    tickSpotlight(now);
+  }
+
+  function driftView(now) {
+    if (reduceMotion || !viewLocked || now < easeUntil) return;
+    if (now - lastDrift < 120) return;
+    lastDrift = now;
+    driftBlend = Math.min(1, driftBlend + 0.012);
+    const t = now / 1000;
+    const swing = Math.sin(t / 68) * 2.15 + Math.sin(t / 113) * 0.35;
+    const pitchSwing = Math.sin(t / 86) * 0.95;
+    const bearing = normDeg(cfg.bearing + swing * driftBlend);
+    const pitch = Math.min(72, Math.max(46, cfg.pitch + pitchSwing * driftBlend));
+    map.jumpTo({ center: [cfg.lon, cfg.lat], bearing, pitch });
   }
 
   function project(lng, lat, altMeters) {
@@ -1275,167 +1306,207 @@ body.narrow #legend.collapsed #legend-toggle {
     if (meters > 0) {
       const ppm = map.transform.pixelsPerMeter || 0;
       const pitch = (map.getPitch() * Math.PI) / 180;
-      lift = Math.min(220, meters * ppm * Math.sin(pitch));
+      lift = Math.min(200, meters * ppm * Math.sin(pitch));
     }
     return { x: ground.x, y: ground.y - lift };
   }
 
-  function drawSky(samples) {
+  function drawSky(samples, now) {
     const width = pins.clientWidth;
     const height = pins.clientHeight;
     ctx.clearRect(0, 0, width, height);
-    for (const { ac, sample } of samples) {
-      const color = ac.color;
+    const clock = Date.now();
+    const ordered = samples.slice().sort((a, b) => drawRank(a) - drawRank(b));
+    for (const item of ordered) {
+      const { ac, sample, story } = item;
+      const spotlit = ac.hex === spotState.hex && spotState.phase === "in";
+      const age = clock - ac.lastSeen;
+      const fade = age < 25000 ? 1 : Math.max(0.22, 1 - (age - 25000) / 65000);
       const pts = [];
-      const recentTrail = ac.trail.slice(-24);
-      for (const point of recentTrail) {
+      for (const point of ac.trail) {
+        const life = 1 - (clock - point.t) / TAIL_MS;
+        if (life <= 0) continue;
         const projected = project(point.lon, point.lat, feetToMeters(point.alt));
-        if (!projected) {
-          if (pts.length) pts.push(null);
-          continue;
-        }
-        pts.push(projected);
+        if (!projected) continue;
+        pts.push({ x: projected.x, y: projected.y, a: Math.pow(life, 1.45) });
       }
-      strokeTrail(pts, color, 7, 0.22);
-      strokeTrail(pts, color, 2.4, 0.85);
-      const recent = [];
-      const start = Math.max(0, ac.trail.length - 8);
-      for (let i = start; i < ac.trail.length; i++) {
-        const point = ac.trail[i];
-        const projected = project(point.lon, point.lat, feetToMeters(point.alt));
-        if (projected) recent.push(projected);
-      }
-      strokeTrail(recent, color, 2.6, 0.95);
-
-      const skyPoint = project(sample.lon, sample.lat, feetToMeters(sample.alt));
-      const ground = project(sample.lon, sample.lat, 0);
-      if (skyPoint && ground && Math.hypot(skyPoint.x - ground.x, skyPoint.y - ground.y) > 4) {
-        ctx.save();
-        ctx.globalAlpha = 0.9;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(ground.x, ground.y);
-        ctx.lineTo(skyPoint.x, skyPoint.y);
-        ctx.stroke();
-        ctx.restore();
-      }
+      const head = project(sample.lon, sample.lat, feetToMeters(sample.alt));
+      if (head) pts.push({ x: head.x, y: head.y, a: 1 });
+      const strength = story.trail * fade * (spotlit ? 1.85 : 1);
+      paintTrail(pts, story.color, strength, width, height);
+      if (!head) continue;
+      if (head.x < -40 || head.y < -40 || head.x > width + 40 || head.y > height + 40) continue;
+      drawDot(head.x, head.y, story.color, spotlit, story.dot * fade, now);
     }
   }
 
-  function strokeTrail(pts, color, width, alpha) {
+  function drawRank(item) {
+    if (item.ac.hex === spotState.hex) return 4;
+    if (item.story.key === "arriving" || item.story.key === "departing") return 2;
+    if (item.story.key === "local") return 1;
+    return 0;
+  }
+
+  function paintTrail(pts, color, strength, width, height) {
+    if (pts.length < 2 || strength < 0.02) return;
     ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.lineJoin = "round";
     ctx.lineCap = "round";
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    let open = false;
-    for (const point of pts) {
-      if (!point) {
-        open = false;
-        continue;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = color;
+    const buckets = 5;
+    for (let pass = 0; pass < 2; pass++) {
+      const glow = pass === 0;
+      for (let b = 0; b < buckets; b++) {
+        const lo = b / buckets;
+        const hi = (b + 1) / buckets;
+        const mid = (lo + hi) * 0.5;
+        ctx.beginPath();
+        let drawing = false;
+        let any = false;
+        for (let i = 1; i < pts.length; i++) {
+          const a = pts[i].a;
+          const inBucket = b === buckets - 1 ? a >= lo : a >= lo && a < hi;
+          if (!inBucket || outside(pts[i - 1], pts[i], width, height)) {
+            drawing = false;
+            continue;
+          }
+          if (!drawing) {
+            ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+            drawing = true;
+          }
+          ctx.lineTo(pts[i].x, pts[i].y);
+          any = true;
+        }
+        if (!any) continue;
+        ctx.globalAlpha = (glow ? mid * mid * 0.42 : mid * 0.92) * strength;
+        ctx.lineWidth = glow ? 3.2 + mid * 9 : 1.15 + mid * 1.05;
+        ctx.stroke();
       }
-      if (!open) {
-        ctx.moveTo(point.x, point.y);
-        open = true;
-      } else ctx.lineTo(point.x, point.y);
     }
-    ctx.stroke();
     ctx.restore();
   }
 
+  function outside(a, b, width, height) {
+    const m = 70;
+    if (a.x < -m && b.x < -m) return true;
+    if (a.y < -m && b.y < -m) return true;
+    if (a.x > width + m && b.x > width + m) return true;
+    if (a.y > height + m && b.y > height + m) return true;
+    return false;
+  }
+
+  function drawDot(x, y, color, spotlit, fade, now) {
+    const breathe = spotlit ? 0.86 + 0.14 * Math.sin(now / 900) : 1;
+    const radius = (spotlit ? 44 : 18) * breathe;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, rgba(color, (spotlit ? 0.95 : 0.78) * fade));
+    g.addColorStop(0.2, rgba(color, (spotlit ? 0.55 : 0.28) * fade));
+    g.addColorStop(0.55, rgba(color, (spotlit ? 0.16 : 0.07) * fade));
+    g.addColorStop(1, rgba(color, 0));
+    ctx.save();
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = (spotlit ? 0.98 : 0.82) * fade;
+    ctx.fillStyle = spotlit ? "#fffaf4" : "#f4f7fb";
+    ctx.beginPath();
+    ctx.arc(x, y, spotlit ? 2.5 : 1.55, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function rgba(hex, alpha) {
+    const n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+  }
+
   function placePins(samples) {
-    const placed = [];
-    const narrow = document.body.classList.contains("narrow");
     const viewW = pins.clientWidth;
     const viewH = pins.clientHeight;
-    const edge = 8;
-    const topLimit = narrow ? 74 : 10;
-    const bottomLimit = viewH - (narrow ? 70 : 14);
-    const pinsBox = pins.getBoundingClientRect();
-    const obstacles = [];
-    const obstacleEls = [document.getElementById("hud"), document.getElementById("tools"), document.getElementById("compass")];
-    if (narrow && !legend.classList.contains("collapsed")) obstacleEls.push(legend);
-    for (const el of obstacleEls) {
-      if (!el || getComputedStyle(el).display === "none") continue;
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 2 || rect.height < 2) continue;
-      obstacles.push({
-        left: rect.left - pinsBox.left - 6,
-        top: rect.top - pinsBox.top - 6,
-        right: rect.right - pinsBox.left + 6,
-        bottom: rect.bottom - pinsBox.top + 6,
-      });
-    }
-    const ordered = samples.slice().sort((a, b) => (a.ac.hex === selected ? -1 : b.ac.hex === selected ? 1 : 0));
-    for (const { ac, sample } of ordered) {
+    const card = cardBox();
+    const placed = [];
+    const ordered = samples.slice().sort((a, b) => {
+      if (a.ac.hex === spotState.hex) return -1;
+      if (b.ac.hex === spotState.hex) return 1;
+      return 0;
+    });
+    const seen = new Set();
+    for (const { ac, sample, story } of ordered) {
+      seen.add(ac.hex);
       const skyPoint = project(sample.lon, sample.lat, feetToMeters(sample.alt));
-      if (!skyPoint || skyPoint.x < -80 || skyPoint.y < -80 || skyPoint.x > viewW + 80 || skyPoint.y > viewH + 80) {
+      const inView = skyPoint && skyPoint.x > -30 && skyPoint.y > -30 && skyPoint.x < viewW + 30 && skyPoint.y < viewH + 30;
+      if (!inView) {
         ac.el.style.display = "none";
         continue;
       }
-      const boxKey = (ac.sig || "") + (ac.hex === selected ? ":open" : "");
-      if (ac.boxKey !== boxKey || !ac.boxW) {
-        ac.boxW = ac.card.offsetWidth || (narrow ? 148 : 180);
-        ac.boxH = ac.card.offsetHeight || 54;
-        ac.boxKey = boxKey;
+      const label = ac.callsign || ac.reg || "";
+      if (ac.label !== label) {
+        ac.label = label;
+        ac.flt.textContent = label;
+        ac.hit.setAttribute("aria-label", label ? "Show " + label : "Show aircraft");
       }
-      const cardW = Math.min(ac.boxW, narrow ? Math.min(176, viewW * 0.46) : 320);
-      const cardH = ac.boxH;
-      const step = Math.max(36, Math.round(cardH * 0.55));
-      const shifts = [0];
-      for (let i = 1; i <= 5; i++) shifts.push(i * step, -i * step);
-      let best = null;
-      let bestScore = Infinity;
-      for (const flip of [false, true]) {
-        for (const shift of shifts) {
-          let left = flip ? skyPoint.x - 16 - cardW : skyPoint.x + 16;
-          let top = skyPoint.y + shift - 18;
-          let nudgeX = 0;
-          let nudgeY = 0;
-          if (left < edge) nudgeX = edge - left;
-          if (left + nudgeX + cardW > viewW - edge) nudgeX -= left + nudgeX + cardW - (viewW - edge);
-          if (left + nudgeX < edge) nudgeX = edge - left;
-          if (top < topLimit) nudgeY = topLimit - top;
-          if (top + nudgeY + cardH > bottomLimit) nudgeY -= top + nudgeY + cardH - bottomLimit;
-          if (top + nudgeY < topLimit) nudgeY = topLimit - top;
-          const rect = {
-            left: left + nudgeX,
-            top: top + nudgeY,
-            right: left + nudgeX + cardW,
-            bottom: top + nudgeY + cardH,
-          };
-          let score = Math.abs(nudgeX) * 1.4 + Math.abs(nudgeY) + Math.abs(shift) * 0.35;
-          for (const other of placed.concat(obstacles)) {
-            const ox = Math.min(rect.right, other.right) - Math.max(rect.left, other.left);
-            const oy = Math.min(rect.bottom, other.bottom) - Math.max(rect.top, other.top);
-            if (ox > 2 && oy > 2) score += 900 + ox * oy * 0.08;
-          }
-          if (score < bestScore) {
-            bestScore = score;
-            best = { flip, shift, nudgeX, nudgeY };
-          }
-        }
+      if (ac.el.dataset.color !== story.color) {
+        ac.el.dataset.color = story.color;
+        ac.el.style.setProperty("--c", story.color);
       }
-      const nudgeX = best ? best.nudgeX : 0;
-      const shift = best ? best.shift + best.nudgeY : 0;
-      const flip = best ? best.flip : false;
-      const left = (flip ? skyPoint.x - 16 - cardW : skyPoint.x + 16) + nudgeX;
-      const top = skyPoint.y + shift - 18;
-      placed.push({ left, top, right: left + cardW, bottom: top + cardH });
-      ac.card.classList.toggle("flip", flip);
+      ac.el.dataset.role = story.key;
+      ac.el.classList.toggle("spot", ac.hex === spotState.hex);
+      ac.el.classList.toggle("over", story.key === "over");
       const age = Date.now() - ac.lastSeen;
-      const fade = age < 20000 ? 1 : Math.max(0.28, 1 - (age - 20000) / 70000);
+      const fade = age < 25000 ? 1 : Math.max(0.25, 1 - (age - 25000) / 65000);
+      ac.el.style.opacity = String(fade * (story.key === "over" ? 0.85 : 1));
       ac.el.style.display = "";
-      ac.el.style.opacity = String(fade);
-      ac.el.style.transform = `translate(${skyPoint.x}px, ${skyPoint.y}px)`;
-      ac.card.style.transform = `translate(${nudgeX}px, ${shift}px)`;
-      const rot = normDeg((ac.displayTrack ?? ac.track ?? 0) - map.getBearing());
-      ac.svg.style.transform = `rotate(${rot}deg)`;
-      paintCard(ac, sample);
+      ac.el.style.transform = "translate3d(" + skyPoint.x + "px," + skyPoint.y + "px,0)";
+
+      const labelW = Math.max(28, label.length * 7.6);
+      const labelH = 16;
+      const options = placements(skyPoint.x, viewW);
+      let chosen = null;
+      for (const opt of options) {
+        const box = labelBox(skyPoint.x, skyPoint.y, opt.flip, opt.below, labelW, labelH);
+        if (box.left < 4 || box.right > viewW - 4 || box.top < 4 || box.bottom > viewH - 4) continue;
+        if (card && overlaps(box, card)) continue;
+        if (placed.some((other) => overlaps(box, other))) continue;
+        chosen = { opt, box };
+        break;
+      }
+      const showLabel = !!label && !!chosen;
+      ac.flt.style.visibility = showLabel ? "visible" : "hidden";
+      if (chosen) {
+        ac.el.classList.toggle("flip", chosen.opt.flip);
+        ac.el.classList.toggle("below", chosen.opt.below);
+        if (showLabel) placed.push(chosen.box);
+      }
     }
+    for (const ac of aircraft.values()) {
+      if (!seen.has(ac.hex)) ac.el.style.display = "none";
+    }
+  }
+
+  function placements(x, viewW) {
+    const preferFlip = x > viewW - 110;
+    const first = preferFlip
+      ? [{ flip: true, below: false }, { flip: false, below: false }, { flip: true, below: true }, { flip: false, below: true }]
+      : [{ flip: false, below: false }, { flip: true, below: false }, { flip: false, below: true }, { flip: true, below: true }];
+    return first;
+  }
+
+  function labelBox(x, y, flip, below, labelW, labelH) {
+    const left = flip ? x - 12 - labelW : x + 12;
+    const top = below ? y + 8 : y - 18;
+    return { left, top, right: left + labelW, bottom: top + labelH };
+  }
+
+  function cardBox() {
+    if (!spot.classList.contains("on")) return null;
+    const rect = spot.getBoundingClientRect();
+    if (rect.width < 2) return null;
+    return { left: rect.left - 8, top: rect.top - 8, right: rect.right + 8, bottom: rect.bottom + 8 };
+  }
+
+  function overlaps(a, b) {
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
   }
 
   function placeHome() {
@@ -1444,65 +1515,186 @@ body.narrow #legend.collapsed #legend-toggle {
       homeLabel.style.display = "none";
       return;
     }
-    homeLabel.style.display = "";
-    homeLabel.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, 8px)`;
+    const card = cardBox();
+    const box = { left: point.x - 24, top: point.y + 4, right: point.x + 24, bottom: point.y + 20 };
+    homeLabel.style.display = card && overlaps(box, card) ? "none" : "";
+    homeLabel.style.transform = "translate3d(" + point.x + "px," + point.y + "px,0) translate(-50%, 8px)";
   }
 
-  function paintCard(ac, sample) {
-    const route = routes.get(ac.callsign);
-    const typeName = aircraftTypeName(ac.type, ac.desc);
-    const routeLine = routeText(ac, route);
-    const role = routeRole(route);
-    const altLine = formatAlt(sample.alt, ac.onGround);
-    const sig = [ac.callsign, typeName, routeLine, role, altLine, ac.reg, ac.operator, Math.round((sample.gs || 0) / 10)].join("|");
-    if (ac.sig === sig && !ac.openDirty) return;
-    ac.sig = sig;
-    ac.el.querySelector(".cs").textContent = ac.callsign || ac.reg || ac.hex.toUpperCase();
-    ac.el.querySelector(".ty").textContent = typeName;
-    const routeEl = ac.el.querySelector(".rt");
-    routeEl.textContent = routeLine;
-    routeEl.style.display = routeLine ? "" : "none";
-    ac.el.querySelector(".alt").textContent = altLine;
-    const chip = ac.el.querySelector(".chip");
-    chip.textContent = role === "arriving" ? "ARR" : role === "departing" ? "DEP" : "";
-    chip.className = "chip" + (role === "arriving" ? " arr" : role === "departing" ? " dep" : "");
-    ac.el.querySelector(".detail").textContent = detailText(ac, sample, route);
-  }
-
-  function detailText(ac, sample, route) {
-    const lines = [];
-    if (ac.reg) lines.push(ac.reg + (ac.operator ? " · " + titleCaseOperator(ac.operator) : ""));
-    const speed = ac.gs == null ? "speed —" : Math.round(sample.gs) + " kt";
-    const climb = ac.vrate == null ? "" : " · " + formatVrate(ac.vrate);
-    lines.push(speed + climb);
-    if (route && !route.unknown && route.origin && route.dest) {
-      lines.push((route.origin.name || route.origin.city) + " → " + (route.dest.name || route.dest.city));
+  function tickSpotlight(now) {
+    if (spotState.phase === "in") {
+      const ac = aircraft.get(spotState.hex);
+      const alive = !!(ac && visibleAircraft(ac));
+      const held = alive && spotState.held === spotState.hex && now < spotState.holdUntil;
+      const due = !alive || (!held && now - spotState.since >= SPOT_MS);
+      if (!due) {
+        if (alive && now - spotState.painted >= 500) {
+          spotState.painted = now;
+          fillCard(ac);
+        }
+        return;
+      }
+      const next = chooseSpotlight(now);
+      if (alive && next === spotState.hex) {
+        spotState.since = now;
+        return;
+      }
+      spotState.next = next;
+      spot.classList.remove("on");
+      spot.setAttribute("aria-hidden", "true");
+      spotState.phase = "out";
+      spotState.until = now + (reduceMotion ? 0 : 460);
+      return;
     }
-    const tail = [];
-    if (ac.squawk) tail.push("squawk " + ac.squawk);
-    tail.push(ac.hex.toUpperCase());
-    lines.push(tail.join(" · "));
-    return lines.join("\n");
+    if (now < spotState.until) return;
+    if (!spotState.next) spotState.next = chooseSpotlight(now);
+    const ac = spotState.next && aircraft.get(spotState.next);
+    if (!ac || !visibleAircraft(ac)) {
+      spotState.next = null;
+      spotState.hex = null;
+      spotState.until = now + 700;
+      spot.classList.remove("on");
+      spot.setAttribute("aria-hidden", "true");
+      return;
+    }
+    fillCard(ac);
+    spot.classList.add("on");
+    spot.setAttribute("aria-hidden", "false");
+    spotState.hex = ac.hex;
+    spotState.phase = "in";
+    spotState.since = now;
+    spotState.painted = now;
+    spotState.next = null;
+  }
+
+  function chooseSpotlight(now) {
+    if (spotState.held && now < spotState.holdUntil) {
+      const held = aircraft.get(spotState.held);
+      if (held && visibleAircraft(held)) return held.hex;
+    }
+    const viewW = pins.clientWidth;
+    const viewH = pins.clientHeight;
+    const picks = [];
+    let total = 0;
+    for (const ac of aircraft.values()) {
+      if (!visibleAircraft(ac)) continue;
+      if (ac.hex === spotState.hex && countVisible() > 1) continue;
+      const sample = ac.render || sampleAircraft(ac, now);
+      const dist = distanceNm(sample.lat, sample.lon);
+      const role = routeRole(routes.get(ac.callsign));
+      let weight = 1 / (0.45 + dist);
+      if (role === "arriving" || role === "departing") weight *= 4.4;
+      else if (role === "local") weight *= 1.6;
+      else weight *= 0.4;
+      const skyPoint = project(sample.lon, sample.lat, feetToMeters(sample.alt));
+      const onScreen = skyPoint && skyPoint.x > 48 && skyPoint.y > 48 && skyPoint.x < viewW - 48 && skyPoint.y < viewH - 48;
+      if (!onScreen) weight *= 0.1;
+      if (weight <= 0) continue;
+      total += weight;
+      picks.push({ hex: ac.hex, weight });
+    }
+    if (!picks.length) {
+      return spotState.hex && aircraft.has(spotState.hex) ? spotState.hex : null;
+    }
+    let roll = Math.random() * total;
+    for (const pick of picks) {
+      roll -= pick.weight;
+      if (roll <= 0) return pick.hex;
+    }
+    return picks[picks.length - 1].hex;
+  }
+
+  function countVisible() {
+    let n = 0;
+    for (const ac of aircraft.values()) if (visibleAircraft(ac)) n += 1;
+    return n;
+  }
+
+  function holdPlane(hex) {
+    if (!aircraft.has(hex) || !visibleAircraft(aircraft.get(hex))) return;
+    spotState.held = hex;
+    spotState.holdUntil = performance.now() + HOLD_MS;
+    if (spotState.hex === hex && spotState.phase === "in") {
+      spotState.since = performance.now();
+      fillCard(aircraft.get(hex));
+      return;
+    }
+    spotState.next = hex;
+    spot.classList.remove("on");
+    spot.setAttribute("aria-hidden", "true");
+    spotState.phase = "out";
+    spotState.until = performance.now() + (spotState.hex && !reduceMotion ? 260 : 0);
+  }
+
+  function fillCard(ac) {
+    const sample = ac.render || sampleAircraft(ac, Date.now());
+    const route = ac.callsign ? routes.get(ac.callsign) : null;
+    const story = storyOf(ac);
+    const pending = !!(ac.callsign && airlineLike(ac.callsign) && !route);
+    spot.style.setProperty("--accent", story.color);
+    spot.dataset.role = pending ? "pending" : story.key;
+    setText("spot-kicker", pending ? "Nearby" : story.kicker);
+    setText("spot-flight", prettyFlight(ac.callsign || ac.reg || ac.hex.toUpperCase()));
+    const airline = route && route.airline ? route.airline : (ac.operator ? titleCaseOperator(ac.operator) : "");
+    setText("spot-airline", airline);
+    setText("spot-type", aircraftTypeName(ac.type, ac.desc));
+    const routeLine = routeText(ac, route);
+    setText("spot-route", routeLine);
+    setText("spot-alt", formatAlt(sample.alt, ac.onGround));
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    const next = value || "";
+    if (el.textContent !== next) el.textContent = next;
+  }
+
+  function prettyFlight(callsign) {
+    const match = String(callsign || "").match(/^([A-Z]{2,3})(\d+[A-Z]?)$/);
+    if (match) return match[1] + " " + match[2];
+    return callsign || "";
+  }
+
+  function storyOf(ac) {
+    const route = ac.callsign ? routes.get(ac.callsign) : null;
+    const role = routeRole(route);
+    if (role === "arriving" || role === "departing" || role === "local") return STORY[role];
+    return STORY.over;
   }
 
   function updateCompass() {
     const bearing = normDeg(map.getBearing());
-    rose.style.transform = `rotate(${-bearing}deg)`;
-    bearingReadout.textContent = Math.round(bearing) + "° " + cardinal(bearing);
-    pitchReadout.textContent = "pitch " + Math.round(map.getPitch()) + "°";
+    rose.style.transform = "rotate(" + (-bearing) + "deg)";
+    const rounded = Math.round(bearing);
+    if (rounded !== compassBearing) {
+      compassBearing = rounded;
+      bearingReadout.textContent = rounded + "° " + cardinal(bearing);
+    }
+    const pitch = Math.round(map.getPitch());
+    if (pitch !== compassPitch) {
+      compassPitch = pitch;
+      pitchReadout.textContent = "pitch " + pitch + "°";
+    }
   }
 
   function tickClock() {
-    const now = new Date();
-    clockEl.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+    const nowDate = new Date();
+    const clockText = nowDate.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+    if (clockEl.textContent !== clockText) clockEl.textContent = clockText;
     const shown = [...aircraft.values()].filter(visibleAircraft);
-    countEl.textContent = shown.length === 1 ? "1 aircraft" : shown.length + " aircraft";
+    const countText = !lastOk && !lastError
+      ? "Listening…"
+      : (shown.length === 1 ? "1 aircraft" : shown.length + " aircraft");
+    if (countEl.textContent !== countText) countEl.textContent = countText;
     const ready = shown.some((ac) => {
       const route = routes.get(ac.callsign);
       return ac.trail.length >= 2 && route && !route.unknown && routeText(ac, route).includes("→");
     });
     document.body.dataset.ready = ready ? "1" : "0";
     document.body.dataset.count = String(shown.length);
+    let maxTrail = 0;
+    for (const ac of shown) if (ac.trail.length > maxTrail) maxTrail = ac.trail.length;
+    document.body.dataset.maxTrail = String(maxTrail);
     const age = lastOk ? Date.now() - lastOk : Infinity;
     liveEl.classList.remove("ok", "stale", "bad");
     if (lastOk && age < 14000 && !staleFeed) {
@@ -1517,51 +1709,6 @@ body.narrow #legend.collapsed #legend-toggle {
     } else {
       liveText.textContent = "connecting";
     }
-    renderLegend(shown);
-    syncTracks();
-  }
-
-  function renderLegend(shown) {
-    const rows = shown
-      .map((ac) => ({ ac, sample: sampleAircraft(ac, Date.now()) }))
-      .sort((a, b) => distanceNm(a.sample.lat, a.sample.lon) - distanceNm(b.sample.lat, b.sample.lon));
-    const sig = rows.map(({ ac, sample }) => ac.hex + ":" + Math.round(sample.alt / 100) + ":" + (routes.get(ac.callsign) ? "1" : "0") + ":" + (selected === ac.hex ? "s" : "")).join(",");
-    if (legendCount) legendCount.textContent = rows.length ? " · " + rows.length : "";
-    if (sig === legendSig) return;
-    legendSig = sig;
-    legendList.replaceChildren();
-    if (!rows.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = lastOk ? "No airborne aircraft in range" : "Waiting for the feed…";
-      legendList.appendChild(empty);
-      return;
-    }
-    for (const { ac, sample } of rows) {
-      const route = routes.get(ac.callsign);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "row" + (selected === ac.hex ? " on" : "");
-      button.style.setProperty("--c", ac.color);
-      const typeName = aircraftTypeName(ac.type, ac.desc);
-      const routeLine = routeText(ac, route);
-      const role = routeRole(route);
-      const roleLabel = role === "arriving" ? " · ARR" : role === "departing" ? " · DEP" : "";
-      button.innerHTML =
-        "<i></i><span><span class='l1'><b></b> <span class='ty'></span></span><span class='l2'></span></span>";
-      button.querySelector("b").textContent = ac.callsign || ac.reg || ac.hex.toUpperCase();
-      button.querySelector(".ty").textContent = typeName;
-      button.querySelector(".l2").textContent = (routeLine || typeName) + " · " + formatAlt(sample.alt, ac.onGround) + roleLabel;
-      if (!routeLine) button.querySelector(".l2").textContent = formatAlt(sample.alt, ac.onGround) + " · " + Math.round(sample.gs || 0) + " kt";
-      button.addEventListener("click", () => setSelected(selected === ac.hex ? null : ac.hex));
-      legendList.appendChild(button);
-    }
-  }
-
-  function setSelected(hex) {
-    selected = hex;
-    legendSig = "";
-    for (const ac of aircraft.values()) ac.el.classList.toggle("open", ac.hex === hex);
   }
 
   function normalizeRaw(a) {
@@ -1617,6 +1764,15 @@ body.narrow #legend.collapsed #legend-toggle {
     const lat = cfg.lat;
     const lon = cfg.lon;
     const radius = cfg.radius;
+    // adsb.lol does not send CORS. This public relay fetches it and does, so try it first.
+    try {
+      const relay = "https://skytraceapp.skytracewebapp.workers.dev/v2/point/" + lat + "/" + lon + "/" + radius;
+      const body = await fetchJson(relay, 12000);
+      const list = body.ac || body.aircraft;
+      if (Array.isArray(list)) return packFeed("adsb.lol", list);
+    } catch {
+      /* relay down */
+    }
     const direct = [
       ["adsb.fi", "https://opendata.adsb.fi/api/v2/lat/" + lat + "/lon/" + lon + "/dist/" + radius],
       ["adsb.lol", "https://api.adsb.lol/v2/point/" + lat + "/" + lon + "/" + radius],
@@ -1630,15 +1786,6 @@ body.narrow #legend.collapsed #legend-toggle {
       } catch {
         /* these feeds omit CORS, so the browser rejects them */
       }
-    }
-    // adsb.lol does not send CORS. This public relay fetches it and does.
-    try {
-      const relay = "https://skytraceapp.skytracewebapp.workers.dev/v2/point/" + lat + "/" + lon + "/" + radius;
-      const body = await fetchJson(relay, 12000);
-      const list = body.ac || body.aircraft;
-      if (Array.isArray(list)) return packFeed("adsb.lol", list);
-    } catch {
-      /* relay down */
     }
     if (location.protocol !== "file:") {
       try {
@@ -1693,6 +1840,7 @@ body.narrow #legend.collapsed #legend-toggle {
         const newest = older[older.length - 1].t;
         const local = ac.trail.filter((point) => point.t > newest + 400);
         ac.trail = older.concat(local);
+        if (ac.trail.length > TRAIL_MAX) ac.trail.splice(0, ac.trail.length - TRAIL_MAX);
         ac.seeded = true;
         ac.lastTrailT = ac.trail[ac.trail.length - 1].t;
       }
@@ -1702,37 +1850,39 @@ body.narrow #legend.collapsed #legend-toggle {
       if (!present.has(hex) && now - ac.lastSeen > REMOVE_MS) {
         ac.el.remove();
         aircraft.delete(hex);
-        if (selected === hex) selected = null;
+        if (spotState.hex === hex) {
+          spotState.hex = null;
+          spotState.phase = "out";
+          spotState.until = now;
+          spotState.next = null;
+          spot.classList.remove("on");
+          spot.setAttribute("aria-hidden", "true");
+        }
+        if (spotState.held === hex) {
+          spotState.held = null;
+          spotState.holdUntil = 0;
+        }
       }
     }
-    legendSig = "";
   }
 
   function createAircraft(raw) {
     const el = document.createElement("div");
-    el.className = "ac";
-    el.style.setProperty("--c", colorFor(raw.hex));
-    el.innerHTML =
-      '<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--c)" d="M12 1.4 14.2 9.7 21.6 12l-.2 1.7-7.3-1.6-.8 7.4 1.9 1.1v.9L12 20.4 9 21.5v-.9l1.9-1.1-.8-7.4L2.6 13.7 2.4 12l7.4-2.3L12 1.4z"/></svg></div>' +
-      '<div class="card"><div class="cs"></div><div class="ty"></div><div class="rt"></div><div class="meta"><span class="alt"></span><span class="chip"></span></div><div class="detail"></div></div>';
-    const icon = el.querySelector(".icon");
-    const svg = el.querySelector(".icon svg");
-    const card = el.querySelector(".card");
-    icon.addEventListener("pointerdown", (event) => armPlaneTap(event, raw.hex));
-    card.addEventListener("pointerdown", (event) => armPlaneTap(event, raw.hex));
+    el.className = "pin";
+    el.innerHTML = '<button type="button" class="hit" aria-label="Show aircraft"></button><span class="flt"></span>';
+    const hit = el.querySelector(".hit");
+    const flt = el.querySelector(".flt");
+    hit.addEventListener("pointerdown", (event) => armPlaneTap(event, raw.hex));
     pins.appendChild(el);
     return {
       hex: raw.hex,
       el,
-      icon,
-      svg,
-      card,
-      color: colorFor(raw.hex),
+      hit,
+      flt,
+      label: "",
       trail: [],
       seeded: false,
       lastTrailT: 0,
-      sig: "",
-      displayTrack: num(raw.track),
       track: num(raw.track),
       gs: num(raw.gs) || 0,
       vrate: num(raw.vrate) || 0,
@@ -1767,7 +1917,6 @@ body.narrow #legend.collapsed #legend-toggle {
     ac.vrate = num(raw.vrate) || 0;
     const track = num(raw.track);
     if (track != null) ac.track = track;
-    if (ac.displayTrack == null && track != null) ac.displayTrack = track;
     ac.fixLat = raw.lat;
     ac.fixLon = raw.lon;
     ac.fixAlt = num(raw.geom) ?? num(raw.alt) ?? 0;
@@ -1802,6 +1951,8 @@ body.narrow #legend.collapsed #legend-toggle {
   }
 
   function rememberTrail(ac, sample, now) {
+    const cutoff = now - TAIL_MS - 5000;
+    while (ac.trail.length && ac.trail[0].t < cutoff) ac.trail.shift();
     if (now - ac.lastTrailT < TRAIL_EVERY_MS) return;
     const last = ac.trail[ac.trail.length - 1];
     if (last && distanceNm(sample.lat, sample.lon, last.lat, last.lon) < 0.012 && Math.abs(sample.alt - last.alt) < 80) {
@@ -1811,17 +1962,6 @@ body.narrow #legend.collapsed #legend-toggle {
     ac.trail.push({ lat: sample.lat, lon: sample.lon, alt: sample.alt, t: now });
     if (ac.trail.length > TRAIL_MAX) ac.trail.splice(0, ac.trail.length - TRAIL_MAX);
     ac.lastTrailT = now;
-  }
-
-  function stepHeading(ac, dt) {
-    if (ac.track == null) return;
-    if (ac.displayTrack == null) {
-      ac.displayTrack = ac.track;
-      return;
-    }
-    const delta = angDiff(ac.track, ac.displayTrack);
-    const k = 1 - Math.exp(-dt * 5);
-    ac.displayTrack = normDeg(ac.displayTrack + delta * k);
   }
 
   function visibleAircraft(ac) {
@@ -1888,18 +2028,12 @@ body.narrow #legend.collapsed #legend-toggle {
 
   function storeRoute(cs, row) {
     routes.set(cs, { ...row, at: Date.now() });
-    legendSig = "";
-    for (const ac of aircraft.values()) {
-      if (ac.callsign === cs) ac.sig = "";
-    }
     scheduleSave();
   }
 
   function routeText(ac, route) {
     if (!ac.callsign) return "";
-    if (!route) return "";
-    if (route.unknown) return airlineLike(ac.callsign) ? "route unavailable" : "";
-    if (!route.origin || !route.dest) return "";
+    if (!route || route.unknown || !route.origin || !route.dest) return "";
     const from = route.origin.city || route.origin.iata;
     const to = route.dest.city || route.dest.iata;
     if (!from || !to) return "";
@@ -1954,28 +2088,6 @@ body.narrow #legend.collapsed #legend-toggle {
     }, 1200);
   }
 
-  function colorFor(hex) {
-    let hash = 2166136261;
-    const text = String(hex || "");
-    for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
-    const slot = (hash >>> 0) % 32;
-    const hue = (slot % 16) * 22.5 + 8;
-    const light = 66 + ((slot >> 4) % 2) * 10;
-    return hslToHex(hue, 52, light);
-  }
-
-  function hslToHex(h, s, l) {
-    s /= 100;
-    l /= 100;
-    const a = s * Math.min(l, 1 - l);
-    const f = (n) => {
-      const k = (n + h / 30) % 12;
-      const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-      return Math.round(255 * color).toString(16).padStart(2, "0");
-    };
-    return "#" + f(0) + f(8) + f(4);
-  }
-
   function move(lat, lon, trackDeg, gsKnots, dtSec) {
     if (!gsKnots || !dtSec || trackDeg == null) return { lat, lon };
     const nm = (gsKnots * dtSec) / 3600;
@@ -1994,10 +2106,6 @@ body.narrow #legend.collapsed #legend-toggle {
     return Math.hypot(dLat, dLon);
   }
 
-  function angDiff(target, current) {
-    return ((target - current + 540) % 360) - 180;
-  }
-
   function feetToMeters(feet) {
     return Math.max(0, (feet || 0) * FT_TO_M);
   }
@@ -2007,12 +2115,6 @@ body.narrow #legend.collapsed #legend-toggle {
     if (feet == null || Number.isNaN(feet)) return "—";
     const rounded = Math.round(feet / 50) * 50;
     return rounded.toLocaleString("en-US") + " ft";
-  }
-
-  function formatVrate(fpm) {
-    const rounded = Math.round(fpm / 50) * 50;
-    if (Math.abs(rounded) < 50) return "level";
-    return (rounded > 0 ? "+" : "−") + Math.abs(rounded).toLocaleString("en-US") + " ft/min";
   }
 
   function titleCaseOperator(value) {
@@ -2035,13 +2137,15 @@ body.narrow #legend.collapsed #legend-toggle {
   function onKey(event) {
     if (event.key === "h" || event.key === "H") {
       document.body.classList.toggle("chrome-off");
+      if (!document.body.classList.contains("chrome-off")) wakeChrome();
     } else if (event.key === "f" || event.key === "F") {
       toggleFullscreen();
     } else if (event.key === "r" || event.key === "R") {
       viewLocked = true;
       applyView(true);
     } else if (event.key === "Escape") {
-      setSelected(null);
+      spotState.held = null;
+      spotState.holdUntil = 0;
     }
   }
 
